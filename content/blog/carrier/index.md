@@ -47,12 +47,6 @@ In this way, the carrier passes on, or does not pass on, a linguistic potentiali
 
 I'm grateful for the elegance and expressive power of metaphors that allow us to compress so much meaning into such tiny symbols. It's exciting to think that there are roles beyond those of carrier and native that we can take on with respect to our language, and these metaphors are ours to discover.
 
-<br />
-
-----
-
-<div style="word-break: break-word;">
-
 ### References
 
 Chacon, Scott. MIT Scientists prove adults learn language to fluency nearly as well as children. Medium, 3 May 2018, https://medium.com/@chacon/mit-scientists-prove-adults-learn-language-to-fluency-nearly-as-well-as-children-1de888d1d45f.
@@ -63,4 +57,3 @@ Wallace Stevens, Collected Poems (New York, 1954).
 
 Winawer, J., et al. “Russian Blues Reveal Effects of Language on Color Discrimination.” Proceedings of the National Academy of Sciences, vol. 104, no. 19, 2007, pp. 7780–7785., doi:10.1073/pnas.0701644104.
 
-</div>

@@ -35,16 +35,9 @@ Of course, being able to reason in this way comes from a place of privilege. I r
 
 In the end it's all moot since we're in the timeline that has COVID and are unable to glimpse any other. So, let's do what we can to make the best of it and help bring about an evenly distributed future. What more worthwhile pursuit can there be?
 
-<br />
-
----
-
-<div style="word-break: break-word;">
-
 ### References
 
 Asimov, Isaac. "The Fun They Had." Fantasy and Science Fiction, Feb. 1954, pp. 125-127.
 
 Weinstein, Eric, and Balaji Srinivasan. "35: Balaji Srinivasan - The Heretic & The Virus." The Portal, 21 May. 2020, https://podcasts.google.com/feed/aHR0cHM6Ly9yc3MuYXJ0MTkuY29tL3RoZS1wb3J0YWw=/episode/Z2lkOi8vYXJ0MTktZXBpc29kZS1sb2NhdG9yL1YwL19yMzZaM3NYWndUbTI5WUs1Mk1xdWxVYUZDUnFvY3VzUl80WFg4dEFKa3M=.
 
-</div>

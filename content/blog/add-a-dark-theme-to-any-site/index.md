@@ -224,12 +224,6 @@ You can drag it to your bookmark bar and test it out here 👉 <a style="margin-
 
 Besides talking a little bit about dark themes, we looked at what a bookmarklet is and some ideas for how to create one. As mentioned previously, the 'universal dark theme' idea has been realized in a much richer and more elegant way by the good people at Dark Reader. However, hopefully this little snippet can be used as a scaffold for anything else you'd like to customize in your browsing experience. If you think of something that can be fixed with a little bit of JavaScript (and most things can!), you might reach for the humble bookmarklet.
 
-<br />
-
----
-
-<div style="word-break: break-word;">
-
 ### References
 
 Braun, Andrew. “Are Dark Themes Really Better for Your Eyes and Battery?” Make Tech Easier, 9 Apr. 2019, https://www.maketecheasier.com/are-dark-themes-better-for-eyes-battery/.
@@ -242,4 +236,3 @@ Smith, Lilly. “Dark Mode Is Everywhere. Is It Really Better for You?” Fast C
 
 Thunderemoji. “Night Mode Is Finally Here!” Upvoted, 24 May 2018, https://redditblog.com/2018/05/24/night-mode-is-finally-here/.
 
-</div>

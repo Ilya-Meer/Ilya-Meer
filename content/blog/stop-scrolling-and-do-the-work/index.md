@@ -50,12 +50,6 @@ This doesn't mean that we should start a hundred new projects and immediately wa
 
 But what it does mean is that instead of scrolling and collecting our way through the internet, we can ask ourselves what we're really interested in, and invest time in understanding that subject more deeply.
 
-<br />
-
----
-
-<div style="word-break: break-word;">
-
 ### References
 
 Campbell, Jonah. Eaten Back to Life: (Essays). Invisible Publishing, 2017.
@@ -66,4 +60,3 @@ Ferriss, Tim, and Seth Godin. "The Tim Ferriss Show." The Tim Ferriss Show, 10 F
 
 Tietze, Christian. "The Collector's Fallacy." Zettelkasten, 20 Jan. 2014, https://zettelkasten.de/posts/collectors-fallacy/.
 
-</div>

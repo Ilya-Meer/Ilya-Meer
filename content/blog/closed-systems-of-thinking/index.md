@@ -28,12 +28,6 @@ To take a more practical, short-term perspective though, I don't think this part
 
 That means there will always be LLM-free gaps in our days. In our private moments we'll have no recourse but to confront our own thoughts, if we still remember how. In our inevitable tech-deprived moments of grief and anger, all there will be to help us cope is whatever we've read or memorized or written along the way. The path to having a mind that can sustain us in those moments starts now with mindful use of LLMs and the intention to do our thinking for ourselves.
 
-<br />
-
-----
-
-<div style="word-break: break-word;">
-
 ### References
 
 Chidlow, Declan. "AI Is Stifling Tech Adoption." Vale.Rocks, 19 Feb. 2025, https://vale.rocks/posts/ai-is-stifling-tech-adoption.

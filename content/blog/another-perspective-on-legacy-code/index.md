@@ -20,12 +20,6 @@ If you're systematically refactoring a certain tech debt item, the legacy-ness c
 
 It's never been technically easier than it is today to root out tech debt, as long as you're able to sell the idea correctly and get buy-in (that part is just as hard). Add another tower to the sandcastle and marvel at the beauty of the ocean.
 
-<br />
-
-----
-
-<div style="word-break: break-word;">
-
 ### References
 
 Goedecke, Sean. "Mistakes Engineers Make in Large Established Codebases." seangoedecke.com, 2 Jan. 2025, https://www.seangoedecke.com/large-established-codebases/.

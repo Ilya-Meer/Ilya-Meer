@@ -64,12 +64,6 @@ Of course, sometimes I might _want_ this kind of bidirectional connection and it
 
 While I was mired in decision paralysis, it was interesting to discover what was actually important to me. If you're thinking of starting a similar project, spend some time identifying what matters for your use case, and then after a certain point just pick a solution and dive in head first. Even if you discover a missing feature you need down the line, you will have done some of the work and be wiser for it. Better to have made some progress than die like the [proverbial ass](https://en.wikipedia.org/wiki/Buridan%27s_ass).
 
-<br />
-
----
-
-<div style="word-break: break-word;">
-
 ### References
 
 Appleton, Maggie. “A Short History of Bi-Directional Links.” Maggie Appleton, https://maggieappleton.com/bidirectionals.
@@ -80,4 +74,3 @@ Matuschak, Andy. “About These Notes.” Andy's Working Notes, https://notes.an
 
 Mueller, Pam A., and Daniel M. Oppenheimer. “The Pen Is Mightier Than the Keyboard.” Psychological Science, vol. 25, no. 6, 23 Apr. 2014, pp. 1159–1168., doi:10.1177/0956797614524581.
 
-</div>

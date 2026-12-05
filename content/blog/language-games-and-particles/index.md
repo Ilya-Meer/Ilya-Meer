@@ -100,12 +100,6 @@ But who really knows what perfectly ordinary part(s) of our current language wil
 
 At the very least, if we needed another reason to listen actively to others, it can be to attend to how they wield their language, and wonder at the miracle of the mind that makes it possible.
 
-<br />
-
----
-
-<div style="word-break: break-word;">
-
 ### References
 
 Chin, Cedric. To Get Good, Go After The Metagame. 26 Feb. 2020, https://commoncog.com/blog/to-get-good-go-after-the-metagame/.
@@ -114,4 +108,3 @@ McWhorter, John. “Txtng Is Killing Language. JK!!!” TED, TED, Feb. 2013, htt
 
 Meyerhoff, Miriam. Introducing Sociolinguistics. Routledge, 2011.
 
-</div>

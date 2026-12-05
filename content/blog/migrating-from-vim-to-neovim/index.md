@@ -49,12 +49,6 @@ Here's that list from earlier again outlining why it might be a good idea to swi
 
 Happy editing!
 
-<br />
-
-----
-
-<div style="word-break: break-word;">
-
 ### References
 
 Greer, Geoff. “Why Neovim Is Better than Vim.” Geoff.Greer.fm, 15 Jan. 2015, https://geoff.greer.fm/2015/01/15/why-neovim-is-better-than-vim/

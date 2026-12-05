@@ -76,12 +76,6 @@ His thesis is that we should not be looking at the world in this way. We know we
 
 Despite a healthy skepticism, I absolutely love this message. I want to be a part of the Team Human he's talking about, but it's difficult to imagine what that looks like in today's tech landscape, let alone a future one. I hope that when the time comes, before we're whisked away by the emergence of a new species, Neuralink will grant us the imagination we need.
 
-<br />
-
----
-
-<div style="word-break: break-word;">
-
 ### References
 
 “Gottfried Wilhelm Leibniz.” Stanford Encyclopedia of Philosophy, Stanford Encyclopedia of Philosophy, 22 Dec. 2007, https://plato.stanford.edu/entries/leibniz/.
@@ -98,4 +92,3 @@ Rushkoff, Douglas. Survival Of The Richest. Medium, 5 July 2018, https://onezero
 
 Vincent, Nicole A, and Emma A Jane. “Put down the Smart Drugs – Cognitive Enhancement Is Ethically Risky Business.” The Conversation, The Conversation, 15 June 2014, https://theconversation.com/put-down-the-smart-drugs-cognitive-enhancement-is-ethically-risky-business-27463.
 
-</div>
