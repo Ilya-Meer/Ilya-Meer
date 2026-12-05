@@ -1,0 +1,10 @@
+---
+import { titleParts } from '../lib/titles';
+
+interface Props {
+  title: string;
+}
+
+const parts = titleParts(Astro.props.title);
+---
+{parts.map((part) => (part.em ? <em>{part.text}</em> : part.text))}
