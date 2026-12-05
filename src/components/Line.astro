@@ -1,0 +1,21 @@
+---
+import { lineSvg } from '../lib/line';
+
+interface Props {
+  preset: 'home' | 'notFound';
+}
+
+const { preset } = Astro.props;
+---
+<div class="line-wrap" set:html={lineSvg(preset)} />
+
+<script>
+  import '../scripts/line';
+</script>
+
+<style>
+  .line-wrap :global(svg.line) {
+    display: block;
+    overflow: visible;
+  }
+</style>
