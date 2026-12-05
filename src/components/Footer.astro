@@ -1,0 +1,29 @@
+---
+import Sep from './Sep.astro';
+
+const year = new Date().getUTCFullYear();
+---
+<footer class="mono">
+  <span>© 2019–{year}</span>
+  <span>
+    <a href="https://github.com/Ilya-Meer/Ilya-Meer">src</a><Sep /><a href="/rss.xml">rss</a>
+  </span>
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 48px 0 40px;
+    color: var(--mute);
+  }
+
+  a {
+    color: var(--mute);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--ink);
+  }
+</style>

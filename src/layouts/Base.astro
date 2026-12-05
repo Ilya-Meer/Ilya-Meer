@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header, { type Current } from '../components/Header.astro';
+import { plainTitle } from '../lib/titles';
+
+interface Props {
+  /** Page title; omit on the homepage. Underscores mark italics and are removed here. */
+  title?: string;
+  description?: string;
+  current?: Current;
+}
+
+const DEFAULT_DESCRIPTION =
+  "Hi there! I'm Ilya Meerovich, a software engineer based in Vancouver, BC.";
+
+const { title, description = DEFAULT_DESCRIPTION, current } = Astro.props;
+const fullTitle = title ? `${plainTitle(title)} — Ilya Meerovich` : 'Ilya Meerovich';
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description || DEFAULT_DESCRIPTION} />
+    <link rel="preload" href="/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <meta name="theme-color" content="#F5F6F4" />
+    <slot name="head" />
+  </head>
+  <body>
+    <div class="container">
+      <Header current={current} />
+      <main>
+        <slot />
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>
+
+<style>
+  .container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+  }
+
+  main {
+    max-width: var(--column);
+    margin: 0 auto;
+  }
+</style>

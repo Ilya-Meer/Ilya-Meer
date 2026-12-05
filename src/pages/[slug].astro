@@ -1,9 +1,9 @@
 ---
 import { render } from 'astro:content';
 import Title from '../components/Title.astro';
+import Base from '../layouts/Base.astro';
 import { formatPostDate } from '../lib/dates';
 import { getPosts, previousPost, type Post } from '../lib/posts';
-import { plainTitle } from '../lib/titles';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -21,22 +21,15 @@ interface Props {
 const { post, previous } = Astro.props;
 const { Content } = await render(post);
 ---
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{plainTitle(post.data.title)} — Ilya Meerovich</title>
-  </head>
-  <body>
-    <article>
-      <p>{formatPostDate(post.data.date)}</p>
-      <h1><Title title={post.data.title} /></h1>
-      <Content />
-      {previous && (
-        <p>
-          before this <a href={`/${previous.id}/`}><Title title={previous.data.title} /></a>
-        </p>
-      )}
-    </article>
-  </body>
-</html>
+<Base title={post.data.title} description={post.data.description} current="writing">
+  <article>
+    <p>{formatPostDate(post.data.date)}</p>
+    <h1><Title title={post.data.title} /></h1>
+    <Content />
+    {previous && (
+      <p>
+        before this <a href={`/${previous.id}/`}><Title title={previous.data.title} /></a>
+      </p>
+    )}
+  </article>
+</Base>
