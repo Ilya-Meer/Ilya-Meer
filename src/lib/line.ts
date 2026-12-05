@@ -56,6 +56,7 @@ export function lineSvg(preset: LinePreset): string {
   const d = linePath({ t: 0, ...options });
   return (
     `<svg class="line" data-preset="${preset}" aria-hidden="true" ` +
+    `width="100%" height="${options.height}" ` +
     `viewBox="0 0 ${WIDTH} ${options.height}" preserveAspectRatio="none">` +
     `<path d="${d}" fill="none" stroke="var(--magenta)" stroke-width="1.5" ` +
     `vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>` +

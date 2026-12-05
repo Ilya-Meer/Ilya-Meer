@@ -42,4 +42,9 @@ describe('lineSvg', () => {
     expect(svg).toContain('data-preset="post"');
     expect(svg).toContain('class="line"');
   });
+
+  it('sets the rendered height to the preset height', () => {
+    expect(lineSvg('post')).toContain('height="70"');
+    expect(lineSvg('home')).toContain('height="80"');
+  });
 });
