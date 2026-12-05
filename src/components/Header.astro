@@ -1,0 +1,61 @@
+---
+export type Current = 'writing' | 'tea' | 'coffee';
+
+interface Props {
+  current?: Current;
+}
+
+const { current } = Astro.props;
+
+const nav = [
+  { label: 'writing', href: '/writing/', key: 'writing' },
+  { label: 'github', href: 'https://github.com/Ilya-Meer/' },
+  { label: 'linkedin', href: 'https://www.linkedin.com/in/ilya-meerovich/' },
+];
+---
+<header class="mono">
+  <a class="home" href="/">ilya meerovich</a>
+  <nav aria-label="Main">
+    {nav.map((item) => (
+      <a href={item.href} aria-current={item.key && item.key === current ? 'page' : undefined}>
+        {item.label}
+      </a>
+    ))}
+  </nav>
+</header>
+
+<style>
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 18px;
+    padding: 30px 0 18px;
+    border-bottom: 1px solid var(--ink);
+    white-space: nowrap;
+  }
+
+  nav {
+    display: flex;
+    gap: 24px;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a[aria-current='page'] {
+    text-decoration-line: underline;
+    text-underline-offset: 6px;
+  }
+
+  @media (max-width: 600px) {
+    header {
+      padding: 20px 0 14px;
+    }
+
+    nav {
+      gap: 18px;
+    }
+  }
+</style>
