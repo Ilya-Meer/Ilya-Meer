@@ -1,0 +1,21 @@
+---
+// The large heading at the top of a page: Writing, Tasting notes, Page not found, post titles.
+---
+<h1><slot /></h1>
+
+<style>
+  h1 {
+    margin: 0;
+    font-size: var(--text-title);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    color: var(--ink);
+  }
+
+  @media (max-width: 600px) {
+    h1 {
+      font-size: var(--text-wall);
+    }
+  }
+</style>

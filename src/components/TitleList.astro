@@ -1,0 +1,41 @@
+---
+import type { Post } from '../lib/posts';
+import Title from './Title.astro';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+<ul>
+  {posts.map((post) => (
+    <li><a href={`/${post.id}/`}><Title title={post.data.title} /></a></li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-list);
+    line-height: 1.35;
+  }
+
+  a {
+    text-decoration-line: none;
+  }
+
+  a:hover {
+    text-decoration-line: underline;
+  }
+
+  @media (max-width: 600px) {
+    ul {
+      font-size: var(--text-body);
+    }
+  }
+</style>
