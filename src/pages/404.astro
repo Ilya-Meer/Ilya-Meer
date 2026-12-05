@@ -1,0 +1,48 @@
+---
+import Line from '../components/Line.astro';
+import PageTitle from '../components/PageTitle.astro';
+import Sep from '../components/Sep.astro';
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found">
+  <div class="page">
+    <p class="mono code">404</p>
+    <PageTitle>Page not found</PageTitle>
+    <p class="text">There's nothing at this address. It may have moved, or it never existed.</p>
+    <p class="links"><a href="/">Home</a><Sep /><a href="/writing/">Writing</a></p>
+    <Line preset="notFound" />
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding: 44px 0;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .code {
+    margin-bottom: 12px;
+    color: var(--mute);
+  }
+
+  .text {
+    margin-top: 24px;
+    font-size: var(--text-body);
+    line-height: 1.7;
+    color: var(--soft);
+  }
+
+  .links {
+    margin: 24px 0 44px;
+    font-size: var(--text-body);
+  }
+
+  @media (max-width: 600px) {
+    .page {
+      padding: 32px 0;
+    }
+  }
+</style>
