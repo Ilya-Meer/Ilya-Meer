@@ -1,8 +1,119 @@
 ---
 import Line from '../components/Line.astro';
+import Section from '../components/Section.astro';
+import Title from '../components/Title.astro';
 import Base from '../layouts/Base.astro';
+import { getPosts } from '../lib/posts';
+
+const recent = (await getPosts()).slice(0, 6);
 ---
 <Base>
-  <h1>Hi there!</h1>
+  <Section>
+    <h1 class="greeting">Hi there!</h1>
+    <div class="intro">
+      <p>I'm Ilya Meerovich, a software engineer based in Vancouver, BC.</p>
+      <p>
+        Outside of work I enjoy reading, occasionally writing, <a href="/tea/">drinking tea and coffee</a>,
+        and learning how to be more effective with the information I consume.
+      </p>
+    </div>
+  </Section>
+
+  <Section label="writing" rule>
+    <ul class="titles">
+      {recent.map((post) => (
+        <li><a href={`/${post.id}/`}><Title title={post.data.title} /></a></li>
+      ))}
+    </ul>
+    <p class="more"><a class="mono" href="/writing/">everything since 2019 →</a></p>
+  </Section>
+
+  <Section label="work">
+    <div class="text">
+      <p>Senior Full Stack Developer at Inhabit, since 2023.</p>
+      <p class="soft">Previously at Course Hero, Legible, Evident Point Software, Kater and Domain7.</p>
+    </div>
+  </Section>
+
+  <Section label="say hi">
+    <div class="text">
+      <p>You can reach me by <a href="mailto:ilya.meerov@gmail.com">email</a>.</p>
+      <p>or from a terminal: <code>`curl -sL tinyurl.com/ilyameer`</code></p>
+    </div>
+  </Section>
+
   <Line preset="home" />
 </Base>
+
+<style>
+  p {
+    margin: 0;
+  }
+
+  .greeting {
+    margin: 0 0 24px;
+    font-size: var(--text-greeting);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  .intro {
+    display: grid;
+    gap: 16px;
+    font-size: var(--text-lead);
+    line-height: 1.6;
+    color: var(--soft);
+  }
+
+  .titles {
+    display: grid;
+    gap: 13px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-list);
+    line-height: 1.35;
+  }
+
+  .titles a {
+    text-decoration: none;
+  }
+
+  .titles a:hover {
+    text-decoration-line: underline;
+  }
+
+  .more {
+    margin-top: 24px;
+  }
+
+  .text {
+    display: grid;
+    gap: 12px;
+    font-size: var(--text-body);
+    line-height: 1.7;
+    color: var(--body);
+  }
+
+  .soft {
+    color: var(--soft);
+  }
+
+  code {
+    font-family: var(--mono);
+    font-size: 0.875em;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 600px) {
+    .greeting {
+      font-size: var(--text-wall);
+    }
+
+    .intro,
+    .titles {
+      font-size: var(--text-body);
+    }
+  }
+</style>
