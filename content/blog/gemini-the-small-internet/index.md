@@ -13,10 +13,9 @@ Of course, the Internet is not those things. It isn't those things now, and it n
 The incidental nature of the modern web becomes a bit more apparent when you consider that there was (and still is) an alternative to what we think of as the web, which was the [Gopher](<https://en.wikipedia.org/wiki/Gopher_(protocol)>) protocol. In the Gopher model, when you visit a site in 'Gopherspace', you're presented with a plain text menu that you can use to access sub menus or text documents.
 
 <figure>
-  <img
-    src="../../assets/gopher_quux_org.png"
-    alt="Quux gopher server"
-  />
+
+![Quux gopher server](../../assets/gopher_quux_org.png)
+
   <figcaption>Quux gopher server viewed in Lagrange Gopher/Gemini client.</figcaption>
 </figure>
 

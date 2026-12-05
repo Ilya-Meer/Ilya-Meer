@@ -11,11 +11,9 @@ In hindsight, there are a few different explanations for this pleasant discovery
 The [Great Firewall](https://en.wikipedia.org/wiki/Great_Firewall) also helped. As a foreigner with no mobile data plan or Chinese social media accounts, I was finally able to take a break from the typical barrage of push notifications, messages, and emails which is such a common feature of life back home. My phone wasn't good for anything other than taking pictures, forcing me to pay attention to what was happening around me. Less distractions and less choices meant less fatigue, leaving me to consume the day in one long continuous take.
 
 <figure>
-  <img
-    src="../../assets/chongqing_xiaochijie.jpg"
-    alt="Chongqing - near Jiefangbei CBD."
-    title="Chongqing - near Jiefangbei CBD."
-  />
+
+![Chongqing - near Jiefangbei CBD.](../../assets/chongqing_xiaochijie.jpg "Chongqing - near Jiefangbei CBD.")
+
   <figcaption>Chongqing - near Jiefangbei CBD.</figcaption>
 </figure>
 
@@ -24,11 +22,9 @@ Most importantly, there was respite from the tyranny of happiness. The familiar 
 For instance, we often pay lip service to the importance of gathering together and connecting with other people, but getting a group of 30-somethings to commit to meeting in meatspace is not easy. We seem to often value self-determination more highly than the necessity of investing in many of our relationships, believing that the former is a quicker route to happiness. You can test this for yourself by thinking back to the last time your plans with someone were suddenly cancelled. Were you relieved? What did you end up doing with that time instead? 
 
 <figure>
-  <img
-    src="../../assets/train_station.jpg"
-    alt="Zhengzhou train station."
-    title="Zhengzhou train station."
-  />
+
+![Zhengzhou train station.](../../assets/train_station.jpg "Zhengzhou train station.")
+
   <figcaption>Zhengzhou train station.</figcaption>
 </figure>
 
@@ -51,11 +47,9 @@ Han goes on to describe the effect on the individual of living in an achievement
 We're strong enough to lift anything so we choose to carry the weight of every possible future. How lovely it is then, to feel weak and powerless again. With limited money, limited access to financial infrastructure, and no cell network-enabled phone, I merely had time. Time away from the achievement society, time to have an original thought without having my thinking done for me by a server on a rack.
 
 <figure>
-  <img
-    src="../../assets/chongqing_hongyadong.jpg"
-    alt="Chongqing - Hongyadong"
-    title="Chongqing - Hongyadong"
-  />
+
+![Chongqing - Hongyadong](../../assets/chongqing_hongyadong.jpg "Chongqing - Hongyadong")
+
   <figcaption>Chongqing - Hongyadong.</figcaption>
 </figure>
 
@@ -70,11 +64,9 @@ The size of the goal is important, but its meaning is equally so. The goals in f
 I'm grateful for rituals because they mediate the connection between us. Many of the people I talked to I might not have otherwise had a reason to converse with or I might not have had anything to say to them. But the fabric of a ritual changes that and weaves us all into a single garment. Navigating cultural barriers and logistical challenges becomes deliciously inevitable. As we partake in and co-create an experience that fulfills the ritual, we are woven together. The road is a long one, but I want to hear all about what you saw on the way.
 
 <figure>
-  <img
-    src="../../assets/huo_guo_dian.jpg"
-    alt="Zhengzhou - hot pot restaurant in an alley."
-    title="Zhengzhou - hot pot restaurant in an alley."
-  />
+
+![Zhengzhou - hot pot restaurant in an alley.](../../assets/huo_guo_dian.jpg "Zhengzhou - hot pot restaurant in an alley.")
+
   <figcaption>Zhengzhou - hot pot restaurant in an alley.</figcaption>
 </figure>
 
@@ -88,11 +80,9 @@ My time in China is always memorable to me as it is a collision between the mund
 Whether that has more to do with the yawning prairies of time I grew up in or with the way a less familiar place forces you to pay attention is hard to say. In any case, on this trip just as the ones before, I'm reminded to be more intentional about my gatherings and not to underestimate the importance of ritual. All we have is ourselves and each other, our words, our hands, and a cup of time.
 
 <figure>
-  <img
-    src="../../assets/expressway.jpg"
-    alt="Shanghai to Zhengzhou"
-    title="Shanghai to Zhengzhou"
-  />
+
+![Shanghai to Zhengzhou](../../assets/expressway.jpg "Shanghai to Zhengzhou")
+
   <figcaption>Shanghai to Zhengzhou.</figcaption>
 </figure>
 
