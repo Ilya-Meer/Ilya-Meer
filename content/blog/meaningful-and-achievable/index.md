@@ -100,14 +100,7 @@ I'm also reminded to structure my life around working on things that are meaning
 
 We drove along the expressway for a long time, watching the wind turbines claw at a flaming tatter of sky. We tapered to a ritual, converged on a quiet belonging. One meaning and one achievement at a time, we ford the stream and make ourselves at home in the world. 
 
-
 <em>Thanks to Aaron Ames for graciously reviewing an early draft of this post.</em>
-
-<br />
-
----
-
-<div style="word-break: break-word;">
 
 ### References
 
@@ -115,4 +108,3 @@ Han, Byung-Chul. _The Burnout Society._ Stanford University Press, 2015.
 
 Han, Byung-Chul. _The Disappearance of Rituals: A Topology of the Present._ Polity Press, 2020. 
 
-</div>

@@ -71,12 +71,6 @@ But I'm thinking of a SQL editor that tells you how to write what you *meant* to
 
 Dieter Rams's famous commandment states that the best design is as little design as possible, but design that talks back to you may be the next best thing.
 
-<br />
-
-----
-
-<div style="word-break: break-word;">
-
 ### References
 
 Nelson, Randal C. “Context-Free Grammars.” _Department of Computer Science_, University of Rochester, https://www.cs.rochester.edu/u/nelson/courses/csc_173/grammars/cfg.html.
@@ -87,4 +81,3 @@ Rams, Dieter. “Ten Principles for Good Design.” _Reading Design_, Reading De
 
 “Totem Field Storyboards.” _Storyboards for Language Documentation_, Totem Field Storyboards, http://totemfieldstoryboards.org/.
 
-</div>

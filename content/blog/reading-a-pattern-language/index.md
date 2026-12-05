@@ -43,16 +43,9 @@ I'm deeply grateful to this book for giving me a way of thinking about the proce
 
 These penetrating observations, guideposts for both our professional as well as personal lives, are a testament to the authors' remarkable ability to distill experience garnered over long careers as architects and educators. And it is these observations that make _A Pattern Language_ a truly inspirational work. There is such a prodigious wealth of information contained in it that I knew this was something I would have to explore in depth and keep on my shelf permanently. Written with poignant humility and generosity, this is a strikingly empowering and deeply valuable literary contribution. The authors' other works still lay ahead of me, and it's exhilarating to consider that developments have since been built on such a brilliant foundation.
 
-<br />
-
-----
-
-<div style="word-break: break-word;">
-
 ### References
 
 Alexander, Christopher. A Pattern Language: Towns, Buildings, Construction. Oxford Univ. Press, 1977.
 
 Martin, Robert Cecil. Clean Code: a Handbook of Agile Software Craftsmanship. Prentice Hall, 2009.
 
-</div>

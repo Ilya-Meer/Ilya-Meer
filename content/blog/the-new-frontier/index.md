@@ -44,12 +44,6 @@ What's concerning is that, having outgrown merely branding objects, clothing, ph
 
 But the profits are too compelling, and our habits too entrenched to even consider the prospect of abolishing these platforms. And in many cases we wouldn't want to. If it weren't for branding and sponsorship deals, many of our favourite creators wouldn't be in a position to create the content we love and would move to more sustainable occupations, an outcome we also are not willing to accept. Until we as a public leave free platforms for good, this state of affairs is here to stay. Newer generations are presented with the unique challenge of identifying authentic authenticity. As humans we have evolved lie detection mechanisms in the past, so it is up to us to do it again in the context of navigating the shrinking divide between entertainment and advertising. Similarly we have to continue in the tradition of developing an identity that defiantly exists as a distinct alternative to the commodification of the self. I only wonder what we will get sprayed with next.
 
-<br />
-
----
-
-<div style="word-break: break-word;">
-
 ### References
 
 Amos, Amanda, and Margaretha Haglund. “From Social Taboo to ‘Torch of Freedom’: the Marketing of Cigarettes to Women.” _Tobacco Control_, vol. 9, no. 1, 1 Mar. 2000, pp. 3–8., doi:10.1136/tc.9.1.3.
@@ -68,4 +62,3 @@ Mostegel, Iris. “The Original Influencer.” _History Today_, History Today, 6
 
 Swanson, Barrett. “[Letter from Los Angeles] The Anxiety of Influencers.” _Harper's Magazine_, Harper's Magazine Foundation, June 2021, https://harpers.org/archive/2021/06/tiktok-house-collab-house-the-anxiety-of-influencers/.
 
-</div>

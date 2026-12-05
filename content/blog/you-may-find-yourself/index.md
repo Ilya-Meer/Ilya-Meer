@@ -50,12 +50,6 @@ This is undoubtedly a valuable perspective. As Tokumitsu says, we should know wh
 
 But the questions she encourages us to pose, “Why should workers feel as if they aren’t working when they are?” “Who, exactly, benefits from making work feel like non-work?” can have more than one answer. It's true that we're vulnerable if we allow ourselves to work for the love of the thing without thinking critically about our situation. But to a large extent, the party that really benefits from making work feel like non-work, is us. Regardless of what we do, work makes up a tremendous portion of what we do with our time. It doesn't have to define who we are, but for most of us, it is undeniably where our time goes, it is life. If we are determined to create lasting meaning over the course of our lifetime, then it's up to us to find a way to acknowledge our ownership of the time that we spend working, to see working moments as something more than just time wasted, to see them as made of the same substance - and therefore just as precious - as the vertiginous peaks of our existence.
 
-<br />
-
----
-
-<div style="word-break: break-word;">
-
 ### References
 
 Cave, Stephen. “There's No Such Thing as Free Will.” The Atlantic, Atlantic Media Company, 10 June 2016, https://www.theatlantic.com/magazine/archive/2016/06/theres-no-such-thing-as-free-will/480750/.
@@ -64,4 +58,3 @@ Tokumitsu, Miya. “In the Name of Love.” Jacobin, Jacobin, 12 Jan. 12AD, http
 
 Vohs, Kathleen D., and Jonathan W. Schooler. “The Value of Believing in Free Will.” Psychological Science, vol. 19, no. 1, Jan. 2008, pp. 49–54., doi:10.1111/j.1467-9280.2008.02045.x.
 
-</div>

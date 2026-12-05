@@ -88,12 +88,6 @@ Or maybe not. I'm choosing to remain optimistic and excited about the future of 
 
 Geminispace search engine [HTTP version](https://gemini.circumlunar.space/x/geminispace.info/) | [Gemini version](gemini://geminispace.info/)
 
-<br />
-
----
-
-<div style="word-break: break-word;">
-
 ### References
 
 Kaiser, Cameron. “Why Is Gopher Still Relevant?” Overbite Project: Why Still Use Gopher? What Makes Gopher Relevant?, http://gopher.floodgap.com/overbite/relevance.html.
@@ -104,4 +98,3 @@ Project Gemini, https://gemini.circumlunar.space/.
 
 “The Semantics of Gemini.” Writerfriends.space, gemini://writerfriends.space/essays/semantics.gmi.
 
-</div>

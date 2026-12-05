@@ -61,15 +61,7 @@ I was inspired by all of the great ideas and the prodigious curiosity, support, 
 
 - [100 Rabbits](https://100r.co/site/about_us.html) - an artist collective making very interesting projects
 
-<br />
-
-----
-
-<div style="word-break: break-word;">
-
 ### References
 
 Owen, Harrison. “A Brief User’s Guide to Open Space Technology.” *OpenSpaceWorld.ORG*, https://openspaceworld.org/wp2/hho/papers/brief-users-guide-open-space-technology/. 
-
-</div>
 
