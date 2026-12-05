@@ -1,7 +1,7 @@
 ---
 import Line from '../components/Line.astro';
 import Section from '../components/Section.astro';
-import Title from '../components/Title.astro';
+import TitleList from '../components/TitleList.astro';
 import Base from '../layouts/Base.astro';
 import { getPosts } from '../lib/posts';
 
@@ -20,11 +20,7 @@ const recent = (await getPosts()).slice(0, 6);
   </Section>
 
   <Section label="writing" rule>
-    <ul class="titles">
-      {recent.map((post) => (
-        <li><a href={`/${post.id}/`}><Title title={post.data.title} /></a></li>
-      ))}
-    </ul>
+    <TitleList posts={recent} />
     <p class="more"><a class="mono" href="/writing/">everything since 2019 →</a></p>
   </Section>
 
@@ -66,24 +62,6 @@ const recent = (await getPosts()).slice(0, 6);
     color: var(--soft);
   }
 
-  .titles {
-    display: grid;
-    gap: 13px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: var(--text-list);
-    line-height: 1.35;
-  }
-
-  .titles a {
-    text-decoration: none;
-  }
-
-  .titles a:hover {
-    text-decoration-line: underline;
-  }
-
   .more {
     margin-top: 24px;
   }
@@ -111,8 +89,7 @@ const recent = (await getPosts()).slice(0, 6);
       font-size: var(--text-wall);
     }
 
-    .intro,
-    .titles {
+    .intro {
       font-size: var(--text-body);
     }
   }

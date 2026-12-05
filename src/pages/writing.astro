@@ -1,18 +1,45 @@
 ---
-import Title from '../components/Title.astro';
+import PageTitle from '../components/PageTitle.astro';
+import TitleList from '../components/TitleList.astro';
 import Base from '../layouts/Base.astro';
 import { getPosts, groupByYear } from '../lib/posts';
 
 const groups = groupByYear(await getPosts());
 ---
 <Base title="Writing" current="writing">
-  <h1>Writing</h1>
-  {groups.map((group) => (
-    <section>
-      <h2>{group.year}</h2>
-      {group.posts.map((post) => (
-        <p><a href={`/${post.id}/`}><Title title={post.data.title} /></a></p>
-      ))}
-    </section>
-  ))}
+  <div class="page">
+    <PageTitle>Writing</PageTitle>
+    {groups.map((group) => (
+      <section>
+        <h2 class="mono">{group.year}</h2>
+        <TitleList posts={group.posts} />
+      </section>
+    ))}
+  </div>
 </Base>
+
+<style>
+  .page {
+    padding: 44px 0;
+  }
+
+  section {
+    margin-top: 40px;
+  }
+
+  h2 {
+    margin: 0 0 14px;
+    font-weight: 400;
+    color: var(--mute);
+  }
+
+  @media (max-width: 600px) {
+    .page {
+      padding: 32px 0;
+    }
+
+    section {
+      margin-top: 32px;
+    }
+  }
+</style>
