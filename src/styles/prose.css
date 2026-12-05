@@ -1,0 +1,55 @@
+/* Essay body. Imported by the post page only; everything is under .prose. */
+
+.prose {
+  font-size: var(--text-body);
+  line-height: 1.75;
+  color: var(--body);
+  overflow-wrap: break-word;
+}
+
+.prose > * {
+  margin-top: 0;
+  margin-bottom: 26px;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+.prose img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: none;
+}
+
+.prose figure {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Only 400 and 500 are loaded; stop headings asking for synthetic bold. */
+.prose :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 500;
+}
+
+/* The line, placed by the markdown plugin before References or at the end. */
+.prose svg.line {
+  display: block;
+  height: 70px;
+  margin-top: 40px;
+  overflow: visible;
+}
+
+/* References: the heading after the line and everything below it. */
+.prose svg.line ~ * {
+  font-size: var(--text-small);
+  color: var(--refs);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .prose {
+    line-height: 1.7;
+  }
+}
