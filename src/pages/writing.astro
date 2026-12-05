@@ -1,0 +1,24 @@
+---
+import Title from '../components/Title.astro';
+import { getPosts, groupByYear } from '../lib/posts';
+
+const groups = groupByYear(await getPosts());
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Writing — Ilya Meerovich</title>
+  </head>
+  <body>
+    <h1>Writing</h1>
+    {groups.map((group) => (
+      <section>
+        <h2>{group.year}</h2>
+        {group.posts.map((post) => (
+          <p><a href={`/${post.id}/`}><Title title={post.data.title} /></a></p>
+        ))}
+      </section>
+    ))}
+  </body>
+</html>
