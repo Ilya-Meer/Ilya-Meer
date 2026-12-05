@@ -1,0 +1,58 @@
+---
+interface Props {
+  /** Margin label, e.g. "writing". In the left margin on wide screens, above the section on narrow ones. */
+  label?: string;
+  /** Draw a hairline rule above the section. */
+  rule?: boolean;
+}
+
+const { label, rule = false } = Astro.props;
+---
+<section class:list={{ rule }}>
+  {label && <h2 class="label mono">{label}</h2>}
+  <slot />
+</section>
+
+<style>
+  section {
+    position: relative;
+    padding: 44px 0;
+  }
+
+  .rule {
+    border-top: 1px solid var(--rule);
+  }
+
+  .label {
+    position: absolute;
+    top: 44px;
+    right: calc(100% + 40px);
+    width: 140px;
+    margin: 0;
+    text-align: right;
+    font-weight: 400;
+    color: var(--mute);
+    /* Same line box as the section's first line of body text, so they line up. */
+    line-height: calc(var(--text-body) * 1.7);
+  }
+
+  @media (max-width: 1000px) {
+    .label {
+      position: static;
+      width: auto;
+      margin-bottom: 12px;
+      text-align: left;
+      line-height: 1.4;
+    }
+  }
+
+  @media (max-width: 600px) {
+    section {
+      padding: 32px 0;
+    }
+
+    .label {
+      top: 32px;
+    }
+  }
+</style>
