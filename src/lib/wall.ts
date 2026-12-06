@@ -43,9 +43,12 @@ function normalise(note: string): string {
     .join(' ');
 }
 
+/** Cell values that mean "nothing here": the page's placeholder and the sheet's N/A. */
+const EMPTY = new Set(['-/-', 'n/a']);
+
+/** Notes are separated by " / "; a slash without spaces (as in N/A) isn't a separator. */
 function notesIn(cell: string): string[] {
-  // '-/-' is the placeholder for an empty cell, not a note.
-  return cell === '-/-' ? [] : cell.split('/').map(normalise);
+  return EMPTY.has(cell.trim().toLowerCase()) ? [] : cell.split(/\s+\/\s+/).map(normalise);
 }
 
 /**
