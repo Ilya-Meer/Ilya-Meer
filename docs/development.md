@@ -17,3 +17,14 @@ Node 26 (see `.nvmrc`).
 - `API_KEY` — Google Sheets API key used to read the tasting-notes spreadsheet at build time.
 - `SHEET_ID` — ID of that spreadsheet.
 - `UMAMI_WEBSITE_ID` — Umami website ID; analytics are only included in production deploys.
+
+## Tasting notes data
+
+The tea and coffee pages and the homepage's notes are built from a Google Sheets
+spreadsheet with two tabs, `Coffee_Log` and `Tea_Log` (first row: headers).
+It's read once per build, using `API_KEY` and `SHEET_ID`; the spreadsheet must be
+viewable by anyone with the link. Locally, put both in a `.env` file at the
+repository root (it's git-ignored).
+
+If the spreadsheet can't be read, or a tab comes back empty, the build fails
+instead of publishing empty pages.
