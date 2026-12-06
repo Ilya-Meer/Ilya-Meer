@@ -19,6 +19,14 @@ describe('Header', () => {
     expect(current[0]).toContain('href="/writing/"');
   });
 
+  it('names the home link in full, with a short form for phones', async () => {
+    const html = await container.renderToString(Header);
+    const home = anchors(html).find((a) => a.includes('href="/"'));
+    expect(home).toContain('aria-label="Ilya Meerovich, home"');
+    expect(html).toContain('ilya meerovich');
+    expect(html).toContain('ilya m.');
+  });
+
   it('marks nothing when there is no current page', async () => {
     const html = await container.renderToString(Header);
     expect(html).not.toContain('aria-current');
