@@ -4,13 +4,10 @@ date: '2020-10-09T06:37:29.077Z'
 description: "During the pandemic I've had more time, not less, to spend on personal projects. Previously..."
 ---
 
-<div id="epigraph" style="width: 75%; margin: 0 0 0 auto; text-align: right; font-family: 'IBM Plex Sans', Arial, monospace;">
-
-<span>That buck that bought a bottle could've struck the lotto</span>
-
-<span>- Nas</span>
-
-</div>
+<figure class="epigraph">
+<blockquote>That buck that bought a bottle could've struck the lotto</blockquote>
+<figcaption>— Nas</figcaption>
+</figure>
 
 During the pandemic I've had more time, not less, to spend on personal projects. Previously, I found it hard to find the time, which more often went towards the work commute, socializing after work, among other things. This is one positive of an otherwise unequivocally bad situation.
 

@@ -4,13 +4,10 @@ date: '2022-07-27T04:41:34.045Z'
 description: ''
 ---
 
-<div id="epigraph" style="width: 75%; margin: 0 0 0 auto; text-align: right; font-family: 'IBM Plex Sans', Arial, monospace;">
-
-<span>A foolish consistency is the hobgoblin of little minds.</span>
-
-<span>- Ralph Waldo Emerson</span>
-
-</div>
+<figure class="epigraph">
+<blockquote>A foolish consistency is the hobgoblin of little minds.</blockquote>
+<figcaption>— Ralph Waldo Emerson</figcaption>
+</figure>
 
 I threw in the towel and switched to Obsidian.
 

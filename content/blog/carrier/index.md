@@ -4,14 +4,10 @@ date: "2019-08-29T06:13:26.582Z"
 description: "A post by a Russian Instagrammer showed up on my feed the other day. It contained an interesting metaphor that I had seen..."
 ---
 
-<div style="text-align: right;">
-<pre id="epigraph" style="font-family: 'IBM Plex Sans', Arial, monospace;">... The motive for metaphor, shrinking from
-The weight of primary noon,
-The A B C of being... 
-
-  <span>- Wallace Stevens</span>
-</pre>
-</div>
+<figure class="epigraph">
+<blockquote>... The motive for metaphor, shrinking from<br>The weight of primary noon,<br>The A B C of being...</blockquote>
+<figcaption>— Wallace Stevens</figcaption>
+</figure>
 
 A post by a Russian Instagrammer showed up on my feed the other day. It contained an interesting metaphor that I had seen before, but never really thought about that much. It was a metaphor for our relationship with our language. In English, we are native speakers of our language. In Russian, we are *носители* (nositeli) - carriers of our language.
 
