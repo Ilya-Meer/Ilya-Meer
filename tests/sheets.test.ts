@@ -1,0 +1,56 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+const ok = (coffee: string[][], tea: string[][]) =>
+  new Response(
+    JSON.stringify({ valueRanges: [{ values: coffee }, { values: tea }] }),
+    { status: 200 },
+  );
+
+// fetchLogs memoises in a module-level promise, so each test imports a fresh copy.
+const load = async () => {
+  vi.resetModules();
+  return import('../src/lib/sheets');
+};
+
+describe('fetchLogs', () => {
+  beforeEach(() => {
+    vi.stubEnv('SHEET_ID', 'sheet');
+    vi.stubEnv('API_KEY', 'key');
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it('fails without credentials', async () => {
+    vi.stubEnv('SHEET_ID', '');
+    const { fetchLogs } = await load();
+    await expect(fetchLogs()).rejects.toThrow('Missing SHEET_ID or API_KEY');
+  });
+
+  it('fails on an error status', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 403 })));
+    const { fetchLogs } = await load();
+    await expect(fetchLogs()).rejects.toThrow('Sheets request failed: 403');
+  });
+
+  it('fails when a tab comes back empty', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ok([['a']], [])));
+    const { fetchLogs, TEA_TAB } = await load();
+    await expect(fetchLogs()).rejects.toThrow(`Sheet tab ${TEA_TAB} returned no rows`);
+  });
+
+  it('makes one request for both tabs, however often it is called', async () => {
+    const fetch = vi.fn(async (_url: string) => ok([['a']], [['b']]));
+    vi.stubGlobal('fetch', fetch);
+    const { fetchLogs } = await load();
+    const [first] = await Promise.all([fetchLogs(), fetchLogs()]);
+    await fetchLogs();
+    expect(fetch).toHaveBeenCalledTimes(1);
+    const url = decodeURIComponent(String(fetch.mock.calls[0][0]));
+    expect(url).toContain('ranges=Coffee_Log!A2:J');
+    expect(url).toContain('ranges=Tea_Log!A2:K');
+    expect(first).toEqual({ coffee: [['a']], tea: [['b']] });
+  });
+});
