@@ -9,7 +9,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/check-urls.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
