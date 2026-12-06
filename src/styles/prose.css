@@ -1,6 +1,6 @@
 /* Essay body. Imported by the post page only; everything is under .prose.
-   Serif is for reading: the essay text, epigraph and references. Subheadings
-   stay sans like the post title; code and captions stay mono. */
+   Serif is for reading: the essay text and epigraph, up to the line.
+   References (after the line) and subheadings are sans; code and captions mono. */
 
 .prose {
   font-family: var(--serif);
@@ -144,6 +144,7 @@
 
 /* References: the heading after the line and everything below it. */
 .prose svg.line ~ * {
+  font-family: var(--sans);
   font-size: var(--text-small);
   color: var(--refs);
   overflow-wrap: anywhere;
