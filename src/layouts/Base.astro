@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets';
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header, { type Current } from '../components/Header.astro';
@@ -9,12 +10,20 @@ interface Props {
   title?: string;
   description?: string;
   current?: Current;
+  /** Preload the serif face too: for pages whose body is set in it (essays). */
+  serif?: boolean;
 }
 
 const DEFAULT_DESCRIPTION =
   "Hi there! I'm Ilya Meerovich, a software engineer based in Vancouver, BC.";
 
-const { title, description = DEFAULT_DESCRIPTION, current } = Astro.props;
+const { title, description = DEFAULT_DESCRIPTION, current, serif = false } = Astro.props;
+
+// Preload the upright faces visible on first paint; italics load when used.
+const upright = [
+  { weight: 400, style: 'normal' },
+  { weight: 500, style: 'normal' },
+] as const;
 const fullTitle = title ? `${plainTitle(title)} — Ilya Meerovich` : 'Ilya Meerovich';
 ---
 <html lang="en">
@@ -23,8 +32,9 @@ const fullTitle = title ? `${plainTitle(title)} — Ilya Meerovich` : 'Ilya Meer
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description || DEFAULT_DESCRIPTION} />
-    <link rel="preload" href="/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+    <Font cssVariable="--sans" preload={[...upright]} />
+    <Font cssVariable="--mono" preload={[...upright]} />
+    <Font cssVariable="--serif" preload={serif ? [upright[0]] : false} />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <meta name="theme-color" content="#F5F6F4" />

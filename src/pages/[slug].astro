@@ -24,8 +24,7 @@ interface Props {
 const { post, previous, next } = Astro.props;
 const { Content } = await render(post);
 ---
-<Base title={post.data.title} description={post.data.description} current="writing">
-  <link slot="head" rel="preload" href="/fonts/plex-serif-400.woff2" as="font" type="font/woff2" crossorigin />
+<Base title={post.data.title} description={post.data.description} current="writing" serif>
   <article>
     <header>
       <time class="mono" datetime={isoDate(post.data.date)}>{formatPostDate(post.data.date)}</time>
