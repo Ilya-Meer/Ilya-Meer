@@ -2,10 +2,17 @@
 import Line from '../components/Line.astro';
 import Section from '../components/Section.astro';
 import TitleList from '../components/TitleList.astro';
+import Wall from '../components/Wall.astro';
 import Base from '../layouts/Base.astro';
+import { parseCoffee } from '../lib/coffee';
 import { getPosts } from '../lib/posts';
+import { fetchLogs } from '../lib/sheets';
+import { parseTea } from '../lib/tea';
+import { buildWall } from '../lib/wall';
 
 const recent = (await getPosts()).slice(0, 6);
+const logs = await fetchLogs();
+const wall = buildWall(parseTea(logs.tea), parseCoffee(logs.coffee));
 ---
 <Base>
   <Section>
@@ -22,6 +29,10 @@ const recent = (await getPosts()).slice(0, 6);
   <Section label="writing" rule>
     <TitleList posts={recent} />
     <p class="more"><a class="mono" href="/writing/">everything since 2019 →</a></p>
+  </Section>
+
+  <Section label="in the cup" rule>
+    <Wall notes={wall} />
   </Section>
 
   <Section label="work">
