@@ -14,7 +14,9 @@ const nav = [
 ];
 ---
 <header class="mono">
-  <a class="home" href="/">ilya meerovich</a>
+  <a class="home" href="/" aria-label="Ilya Meerovich, home">
+    <span class="full">ilya meerovich</span><span class="short">ilya m.</span>
+  </a>
   <nav aria-label="Main">
     {nav.map((item) => (
       <a href={item.href} aria-current={item.key && item.key === current ? 'page' : undefined}>
@@ -48,6 +50,10 @@ const nav = [
     font-weight: 500;
   }
 
+  .short {
+    display: none;
+  }
+
   a[aria-current='page'] {
     text-decoration-line: underline;
     text-underline-offset: 6px;
@@ -60,6 +66,15 @@ const nav = [
 
     nav {
       gap: 18px;
+    }
+
+    /* Shortened so the nav has room on narrow phones. */
+    .full {
+      display: none;
+    }
+
+    .short {
+      display: inline;
     }
   }
 </style>
