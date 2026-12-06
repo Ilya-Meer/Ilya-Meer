@@ -1,0 +1,42 @@
+---
+import type { CoffeeEntry } from '../lib/coffee';
+import Fields from './Fields.astro';
+
+interface Props {
+  entry: CoffeeEntry;
+}
+
+// Labels are exactly as on the previous version of the coffee page, colons and all.
+const { entry } = Astro.props;
+---
+<article>
+  <Fields
+    items={[
+      { label: 'Producer', value: entry.producer },
+      { label: 'Farm', value: entry.farm },
+      { label: 'Origin', value: entry.origin },
+      { label: 'Varietal:', value: entry.varietal },
+      { label: 'Process:', value: entry.process },
+      { label: 'Roaster:', value: entry.roaster },
+      { label: 'Tasting Notes:', value: entry.tastingNotes },
+      { label: 'Elevation:', value: entry.elevation },
+    ]}
+  />
+  <hr />
+  <Fields
+    items={[
+      { label: 'Name:', value: entry.name },
+      { label: 'Purchase Location:', value: entry.purchaseLocation },
+      { label: 'Date first consumed:', value: entry.date },
+      { label: 'Notes:', value: entry.notes, wide: true },
+    ]}
+  />
+</article>
+
+<style>
+  hr {
+    margin: 20px 0;
+    border: 0;
+    border-top: 1px solid var(--rule);
+  }
+</style>

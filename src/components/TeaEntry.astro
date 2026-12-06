@@ -1,0 +1,53 @@
+---
+import type { TeaEntry } from '../lib/tea';
+import Fields from './Fields.astro';
+
+interface Props {
+  entry: TeaEntry;
+}
+
+const { entry } = Astro.props;
+---
+<article>
+  <p class="mono date">{entry.date}</p>
+  <h2>{entry.name}</h2>
+  <Fields
+    items={[
+      { label: 'producer', value: entry.producer },
+      { label: 'origin', value: entry.origin },
+      { label: 'year', value: entry.year },
+      { label: 'purchase location', value: entry.purchaseLocation },
+    ]}
+  />
+  <hr />
+  <Fields
+    row
+    items={[
+      { label: 'dry leaf', value: entry.dryLeaf },
+      { label: 'wet leaf', value: entry.wetLeaf },
+      { label: 'in the cup', value: entry.inTheCup },
+    ]}
+  />
+  <hr />
+  <Fields items={[{ label: 'notes', value: entry.notes, wide: true }]} />
+</article>
+
+<style>
+  .date {
+    margin: 0 0 8px;
+    color: var(--mute);
+  }
+
+  h2 {
+    margin: 0 0 22px;
+    font-size: var(--text-lead);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  hr {
+    margin: 20px 0;
+    border: 0;
+    border-top: 1px solid var(--rule);
+  }
+</style>

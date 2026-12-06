@@ -1,0 +1,65 @@
+---
+import CoffeeEntry from '../components/CoffeeEntry.astro';
+import TastingTop from '../components/TastingTop.astro';
+import Base from '../layouts/Base.astro';
+import { parseCoffee } from '../lib/coffee';
+import { fetchLogs } from '../lib/sheets';
+
+const entries = parseCoffee((await fetchLogs()).coffee);
+---
+<Base title="Tasting notes: coffee" description="Specialty coffee tasting notes, newest first.">
+  <TastingTop current="coffee" />
+  <div class="about">
+    <p>
+      A list of all the specialty coffees I've tried in the past while, either at home or in a coffee shop. I
+      tried to include as much detail as I could find. The spelling of varietals, place names, etc. is taken
+      from the packaging.
+    </p>
+    <p>My current home setup consists of:</p>
+    <ul>
+      <li>Timemore Crystal Eye</li>
+      <li>Timemore Crystal Eye - B75</li>
+      <li>Hario V60-02 - Plastic</li>
+      <li>Aeropress</li>
+      <li>1Zpresso ZP6 Special Grinder</li>
+      <li>Hario Buono Drip Kettle - 700ml</li>
+    </ul>
+  </div>
+  <ol class="log">
+    {entries.map((entry) => <li><CoffeeEntry entry={entry} /></li>)}
+  </ol>
+</Base>
+
+<style>
+  .about {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: var(--text-body);
+    line-height: 1.7;
+    color: var(--soft);
+  }
+
+  .about p {
+    margin: 0 0 12px;
+  }
+
+  .about ul {
+    margin: 0;
+    padding-left: 1.4em;
+  }
+
+  .about li::marker {
+    color: var(--mute);
+  }
+
+  .log {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .log > li {
+    padding: 32px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+</style>
