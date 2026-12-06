@@ -1,0 +1,55 @@
+{
+  "name": "paper",
+  "type": "light",
+  "colors": {
+    "editor.background": "#ECEDEA",
+    "editor.foreground": "#16181B"
+  },
+  "tokenColors": [
+    {
+      "scope": ["comment", "punctuation.definition.comment"],
+      "settings": { "foreground": "#5E636A" }
+    },
+    {
+      "scope": [
+        "keyword",
+        "storage",
+        "storage.type",
+        "storage.modifier",
+        "keyword.control",
+        "keyword.operator.new",
+        "keyword.operator.expression",
+        "variable.language"
+      ],
+      "settings": { "foreground": "#3D4A6B" }
+    },
+    {
+      "scope": [
+        "string",
+        "string.template",
+        "punctuation.definition.string",
+        "markup.inline.raw"
+      ],
+      "settings": { "foreground": "#3A6247" }
+    },
+    {
+      "scope": [
+        "constant.numeric",
+        "constant.language",
+        "constant.character",
+        "constant.other",
+        "support.constant"
+      ],
+      "settings": { "foreground": "#7A4E22" }
+    },
+    {
+      "scope": [
+        "punctuation",
+        "meta.brace",
+        "keyword.operator",
+        "punctuation.definition.template-expression"
+      ],
+      "settings": { "foreground": "#4A4F55" }
+    }
+  ]
+}
