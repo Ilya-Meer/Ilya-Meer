@@ -116,8 +116,10 @@ a:hover {
   outline-offset: 2px;
 }
 
+/* Kept from the previous version of the site. */
 ::selection {
-  background: rgba(194, 24, 122, 0.18);
+  color: #fff;
+  background: #c792ea;
 }
 
 strong,
