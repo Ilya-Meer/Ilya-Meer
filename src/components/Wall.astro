@@ -17,7 +17,7 @@ const { notes } = Astro.props;
     ))}
   </p>
 </div>
-<p class="more"><a href="/tea/">The rest is in the notes →</a></p>
+<p class="more"><a class="mono" href="/tea/">more notes →</a></p>
 
 <style>
   .wall {
@@ -50,7 +50,6 @@ const { notes } = Astro.props;
 
   .more {
     margin: 24px 0 0;
-    font-size: var(--text-body);
   }
 
   @media (max-width: 600px) {
