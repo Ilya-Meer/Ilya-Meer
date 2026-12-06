@@ -1,0 +1,69 @@
+---
+import type { WallNote } from '../lib/wall';
+
+interface Props {
+  notes: WallNote[];
+}
+
+const { notes } = Astro.props;
+---
+<div class="wall">
+  <p>
+    {notes.map((note, i) => (
+      <>
+        {note.highlighted ? <span class="lit">{note.text}</span> : note.text}
+        {i < notes.length - 1 ? ', ' : '.'}
+      </>
+    ))}
+  </p>
+</div>
+<p class="more"><a href="/tea/">The rest is in the notes →</a></p>
+
+<style>
+  .wall {
+    position: relative;
+    max-height: 280px;
+    overflow: hidden;
+  }
+
+  /* Fade the clipped bottom edge into the page. */
+  .wall::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 130px;
+    background: linear-gradient(to bottom, transparent, var(--paper));
+    pointer-events: none;
+  }
+
+  .wall p {
+    margin: 0;
+    font-size: var(--text-wall);
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+  }
+
+  .lit {
+    color: var(--magenta);
+  }
+
+  .more {
+    margin: 24px 0 0;
+    font-size: var(--text-body);
+  }
+
+  @media (max-width: 600px) {
+    .wall {
+      max-height: 200px;
+    }
+
+    .wall::after {
+      height: 100px;
+    }
+
+    .wall p {
+      font-size: var(--text-lead);
+    }
+  }
+</style>
