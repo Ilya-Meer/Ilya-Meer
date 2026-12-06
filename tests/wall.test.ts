@@ -44,6 +44,14 @@ describe('buildWall', () => {
     expect(texts(wall)).toEqual(['honey']);
   });
 
+  it('treats N/A as an empty cell', () => {
+    expect(texts(buildWall([tea({ inTheCup: 'n/a' })], [coffee('N/A'), coffee('Plum')]))).toEqual(['plum']);
+  });
+
+  it('only splits on a slash with spaces around it', () => {
+    expect(texts(buildWall([], [coffee('Honey/Lemon / Plum')]))).toEqual(['honey/lemon', 'plum']);
+  });
+
   it('keeps brand names capitalised', () => {
     expect(texts(buildWall([], [coffee('RICOLA Lozenges / lotus biscuit')]))).toEqual([
       'Ricola lozenges',
