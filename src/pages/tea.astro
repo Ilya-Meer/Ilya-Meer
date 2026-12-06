@@ -1,0 +1,28 @@
+---
+import TastingTop from '../components/TastingTop.astro';
+import TeaEntry from '../components/TeaEntry.astro';
+import Base from '../layouts/Base.astro';
+import { fetchLogs } from '../lib/sheets';
+import { parseTea } from '../lib/tea';
+
+const entries = parseTea((await fetchLogs()).tea);
+---
+<Base title="Tasting notes: tea" description="Tea tasting notes, newest first.">
+  <TastingTop current="tea" />
+  <ol class="log">
+    {entries.map((entry) => <li><TeaEntry entry={entry} /></li>)}
+  </ol>
+</Base>
+
+<style>
+  .log {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .log > li {
+    padding: 32px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+import PageTitle from './PageTitle.astro';
+import Sep from './Sep.astro';
+
+interface Props {
+  current: 'tea' | 'coffee';
+}
+
+const { current } = Astro.props;
+const link = (page: 'tea' | 'coffee') => ({
+  href: `/${page}/`,
+  'aria-current': page === current ? ('page' as const) : undefined,
+});
+---
+<div class="top">
+  <PageTitle>Tasting notes</PageTitle>
+  <p class="intro">
+    Mostly puer these days, brewed gongfu, with the odd dancong, yancha or hongcha. Before tea took over,
+    it was specialty coffee — those notes are still here too.
+  </p>
+  <nav class="mono" aria-label="Tasting notes">
+    <a {...link('tea')}>tea</a><Sep /><a {...link('coffee')}>coffee</a>
+  </nav>
+</div>
+
+<style>
+  .top {
+    padding: 44px 0 24px;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .intro {
+    margin: 20px 0 24px;
+    font-size: var(--text-body);
+    line-height: 1.7;
+    color: var(--soft);
+  }
+
+  nav a {
+    text-decoration-line: none;
+  }
+
+  nav a[aria-current='page'] {
+    text-decoration-line: underline;
+    text-underline-offset: 6px;
+  }
+
+  @media (max-width: 600px) {
+    .top {
+      padding-top: 32px;
+    }
+  }
+</style>

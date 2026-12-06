@@ -1,0 +1,71 @@
+---
+export interface Field {
+  label: string;
+  value: string;
+  /** Span the whole row, e.g. free-text notes. */
+  wide?: boolean;
+}
+
+interface Props {
+  items: Field[];
+  /** Keep every field on one row at all widths (tea's dry leaf / wet leaf / in the cup). */
+  row?: boolean;
+}
+
+const { items, row = false } = Astro.props;
+---
+<dl class:list={['fields', { row }]} style={row ? `--count: ${items.length}` : undefined}>
+  {items.map((item) => (
+    <div class:list={{ wide: item.wide }}>
+      <dt class="mono">{item.label}</dt>
+      <dd>{item.value}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 18px 24px;
+    margin: 0;
+  }
+
+  .row {
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  dt {
+    margin-bottom: 4px;
+    color: var(--mute);
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--text-small);
+    line-height: 1.45;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  .wide dd {
+    font-size: var(--text-body);
+    line-height: 1.7;
+    color: var(--soft);
+    overflow-wrap: break-word;
+  }
+
+  @media (max-width: 600px) {
+    .fields:not(.row) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .row {
+      gap: 18px 14px;
+    }
+  }
+</style>
