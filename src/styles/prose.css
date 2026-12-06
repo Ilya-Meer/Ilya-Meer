@@ -1,6 +1,9 @@
-/* Essay body. Imported by the post page only; everything is under .prose. */
+/* Essay body. Imported by the post page only; everything is under .prose.
+   Serif is for reading: the essay text, epigraph and references. Subheadings
+   stay sans like the post title; code and captions stay mono. */
 
 .prose {
+  font-family: var(--serif);
   font-size: var(--text-body);
   line-height: 1.75;
   color: var(--body);
@@ -30,6 +33,7 @@
 
 /* Subheadings. Only 400 and 500 are loaded, so no heading asks for bold. */
 .prose :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--sans);
   font-weight: 500;
   color: var(--ink);
 }
@@ -86,7 +90,7 @@
 
 .prose .epigraph figcaption {
   margin-top: 20px;
-  font-family: var(--sans);
+  font-family: var(--serif);
   font-size: var(--text-small);
   color: var(--soft);
 }
