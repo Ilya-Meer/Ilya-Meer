@@ -4,7 +4,10 @@ import type { TeaEntry } from './tea';
 /** Words kept capitalised on the wall. */
 export const BRAND_NAMES = ['Nerds', 'Ricola', 'Lotus'];
 
-/** Notes shown in magenta. Matched ignoring case and accents. */
+/**
+ * Hand-picked notes. Each visit, the wall's script highlights three of them in
+ * magenta at random. Matched ignoring case and accents.
+ */
 export const HIGHLIGHTED = [
   'Nerds candy',
   'beef stock',

@@ -11,18 +11,24 @@ const { notes } = Astro.props;
   <p>
     {notes.map((note, i) => (
       <>
-        {note.highlighted ? <span class="lit">{note.text}</span> : note.text}
-        {i < notes.length - 1 ? ', ' : '.'}
+        <span data-note class:list={{ lit: note.highlighted }} data-favourite={note.highlighted ? '' : undefined}>{note.text}</span>{i < notes.length - 1 ? ', ' : '.'}
       </>
     ))}
   </p>
 </div>
 <p class="more"><a class="mono" href="/tea/">more notes →</a></p>
 
+<script>
+  import '../scripts/wall';
+</script>
+
 <style>
   .wall {
+    /* Read by the script too, to know which notes sit above the fade. */
+    --wall-height: 280px;
+    --wall-fade: 130px;
     position: relative;
-    max-height: 280px;
+    max-height: var(--wall-height);
     overflow: hidden;
   }
 
@@ -31,7 +37,7 @@ const { notes } = Astro.props;
     content: '';
     position: absolute;
     inset: auto 0 0;
-    height: 130px;
+    height: var(--wall-fade);
     background: linear-gradient(to bottom, transparent, var(--paper));
     pointer-events: none;
   }
@@ -44,7 +50,8 @@ const { notes } = Astro.props;
     color: var(--ink);
   }
 
-  .lit {
+  /* :global because the script rebuilds the spans without Astro's scope attribute. */
+  .wall :global(.lit) {
     color: var(--magenta);
   }
 
@@ -54,11 +61,8 @@ const { notes } = Astro.props;
 
   @media (max-width: 600px) {
     .wall {
-      max-height: 200px;
-    }
-
-    .wall::after {
-      height: 100px;
+      --wall-height: 200px;
+      --wall-fade: 100px;
     }
 
     .wall p {
