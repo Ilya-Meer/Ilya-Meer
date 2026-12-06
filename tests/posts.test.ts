@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { groupByYear, previousPost } from '../src/lib/posts';
+import { groupByYear, nextPost, previousPost } from '../src/lib/posts';
 
 const post = (id: string, date: string) => ({ id, data: { date: new Date(date) } });
 // Newest first, as getPosts() returns them.
@@ -16,6 +16,20 @@ describe('previousPost', () => {
 
   it('returns undefined for the oldest post', () => {
     expect(previousPost(posts, 'oldest')).toBeUndefined();
+  });
+});
+
+describe('nextPost', () => {
+  it('returns the next-newer post', () => {
+    expect(nextPost(posts, 'oldest')?.id).toBe('second');
+  });
+
+  it('returns undefined for the newest post', () => {
+    expect(nextPost(posts, 'newest')).toBeUndefined();
+  });
+
+  it('returns undefined for an unknown id', () => {
+    expect(nextPost(posts, 'missing')).toBeUndefined();
   });
 });
 

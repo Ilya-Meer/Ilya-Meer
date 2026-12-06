@@ -4,23 +4,24 @@ import PageTitle from '../components/PageTitle.astro';
 import Title from '../components/Title.astro';
 import Base from '../layouts/Base.astro';
 import { formatPostDate, isoDate } from '../lib/dates';
-import { getPosts, previousPost, type Post } from '../lib/posts';
+import { getPosts, nextPost, previousPost, type Post } from '../lib/posts';
 import '../styles/prose.css';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
   return posts.map((post) => ({
     params: { slug: post.id },
-    props: { post, previous: previousPost(posts, post.id) },
+    props: { post, previous: previousPost(posts, post.id), next: nextPost(posts, post.id) },
   }));
 }
 
 interface Props {
   post: Post;
   previous: Post | undefined;
+  next: Post | undefined;
 }
 
-const { post, previous } = Astro.props;
+const { post, previous, next } = Astro.props;
 const { Content } = await render(post);
 ---
 <Base title={post.data.title} description={post.data.description} current="writing">
@@ -35,18 +36,23 @@ const { Content } = await render(post);
     </div>
   </article>
 
-  <nav class="after" aria-label="More">
-    {previous && (
-      <div>
-        <span class="mono label">before this</span>
-        <a href={`/${previous.id}/`}><Title title={previous.data.title} /></a>
-      </div>
-    )}
-    <div class="thoughts">
-      <span class="mono label">thoughts?</span>
-      <a href="mailto:ilya.meerov@gmail.com">Write to me</a>
-    </div>
-  </nav>
+  <footer class="after">
+    <nav class="neighbours" aria-label="More writing">
+      {previous && (
+        <div class="before">
+          <span class="mono label">before this</span>
+          <a href={`/${previous.id}/`}><Title title={previous.data.title} /></a>
+        </div>
+      )}
+      {next && (
+        <div class="next">
+          <span class="mono label">after this</span>
+          <a href={`/${next.id}/`}><Title title={next.data.title} /></a>
+        </div>
+      )}
+    </nav>
+    <p class="reply"><a href="mailto:ilya.meerov@gmail.com">Reply by email</a></p>
+  </footer>
 </Base>
 
 <script>
@@ -69,29 +75,35 @@ const { Content } = await render(post);
   }
 
   .after {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 24px;
     margin-top: 56px;
     padding-top: 24px;
     border-top: 1px solid var(--rule);
     font-size: var(--text-small);
   }
 
-  .after > div {
+  .neighbours {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .neighbours > div {
     display: flex;
     flex-direction: column;
     gap: 6px;
   }
 
-  .thoughts {
-    margin-left: auto;
+  .next {
+    grid-column: 2;
     text-align: right;
   }
 
   .label {
     color: var(--mute);
+  }
+
+  .reply {
+    margin: 28px 0 0;
   }
 
   @media (max-width: 600px) {
@@ -101,6 +113,15 @@ const { Content } = await render(post);
 
     header {
       margin-bottom: 32px;
+    }
+
+    .neighbours {
+      grid-template-columns: 1fr;
+    }
+
+    .next {
+      grid-column: 1;
+      text-align: left;
     }
   }
 </style>
