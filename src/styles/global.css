@@ -47,7 +47,6 @@
   --mute: #5e636a;
   --rule: #dcdeda;
   --magenta: #c2187a;
-  --magenta-wash: rgba(194, 24, 122, 0.12);
   --code-bg: #ecedea;
 
   /* Type */
@@ -107,8 +106,13 @@ a {
   text-underline-offset: 4px;
 }
 
+a {
+  transition: color 0.12s;
+}
+
+/* Hover: the link text turns magenta; the underline stays as it is. */
 a:hover {
-  background: var(--magenta-wash);
+  color: var(--magenta);
 }
 
 :focus-visible {
