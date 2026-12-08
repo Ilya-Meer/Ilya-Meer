@@ -32,3 +32,7 @@ repository root (it's git-ignored).
 
 If the spreadsheet can't be read, or a tab comes back empty, the build fails
 instead of publishing empty pages.
+
+---
+
+Redesigned in 2026 with Claude ⚡
