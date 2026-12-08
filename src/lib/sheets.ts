@@ -36,7 +36,7 @@ async function load(): Promise<Logs> {
   ]);
   const url = `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values:batchGet?${params}`;
 
-  const response = await fetch(url);
+  const response = await fetchWithRetry(url);
   if (!response.ok) throw new Error(`Sheets request failed: ${response.status}`);
 
   const { valueRanges } = (await response.json()) as { valueRanges: { values?: string[][] }[] };
@@ -46,6 +46,25 @@ async function load(): Promise<Logs> {
     return rows;
   });
   return { coffee, tea };
+}
+
+/** How long to wait before the one retry. */
+const RETRY_DELAY_MS = 2000;
+
+/**
+ * Fetch, trying once more if Google has a brief outage: a network error or a
+ * 5xx status. A client error (bad key, missing sheet) won't fix itself, so it
+ * isn't retried; neither is a second failure, which fails the build as before.
+ */
+async function fetchWithRetry(url: string): Promise<Response> {
+  try {
+    const response = await fetch(url);
+    if (response.status < 500) return response;
+  } catch {
+    // A network error: retry below.
+  }
+  await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
+  return fetch(url);
 }
 
 /** A cell as shown on the page: trimmed, or "-/-" when empty. */
