@@ -14,9 +14,13 @@ Node 26 (see `.nvmrc`).
 
 ## Environment variables
 
+Set these in Netlify for all deploy contexts.
+
 - `API_KEY` — Google Sheets API key used to read the tasting-notes spreadsheet at build time.
 - `SHEET_ID` — ID of that spreadsheet.
-- `UMAMI_WEBSITE_ID` — Umami website ID; analytics are only included in production deploys.
+- `UMAMI_WEBSITE_ID` — Umami website ID. The analytics script is only added when Netlify
+  builds the production site (`CONTEXT=production`), never to deploy previews or local builds,
+  whichever contexts the variable is set for.
 
 ## Tasting notes data
 
