@@ -21,7 +21,18 @@ describe('fetchLogs', () => {
   afterEach(() => {
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
+    vi.useRealTimers();
   });
+
+  /** Run fetchLogs with the retry's wait skipped. */
+  const settle = async <T>(promise: Promise<T>) => {
+    const outcome = promise.then(
+      (value) => ({ value }),
+      (error: Error) => ({ error }),
+    );
+    await vi.runAllTimersAsync();
+    return outcome;
+  };
 
   it('fails without credentials', async () => {
     vi.stubEnv('SHEET_ID', '');
@@ -29,10 +40,45 @@ describe('fetchLogs', () => {
     await expect(fetchLogs()).rejects.toThrow('Missing SHEET_ID or API_KEY');
   });
 
-  it('fails on an error status', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 403 })));
+  it('fails on a client error without retrying', async () => {
+    const fetch = vi.fn(async () => new Response('', { status: 403 }));
+    vi.stubGlobal('fetch', fetch);
     const { fetchLogs } = await load();
     await expect(fetchLogs()).rejects.toThrow('Sheets request failed: 403');
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('retries once after a server error', async () => {
+    vi.useFakeTimers();
+    const fetch = vi
+      .fn()
+      .mockResolvedValueOnce(new Response('', { status: 503 }))
+      .mockResolvedValueOnce(ok([['a']], [['b']]));
+    vi.stubGlobal('fetch', fetch);
+    const { fetchLogs } = await load();
+    expect(await settle(fetchLogs())).toEqual({ value: { coffee: [['a']], tea: [['b']] } });
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it('retries once after a network error', async () => {
+    vi.useFakeTimers();
+    const fetch = vi
+      .fn()
+      .mockRejectedValueOnce(new TypeError('fetch failed'))
+      .mockResolvedValueOnce(ok([['a']], [['b']]));
+    vi.stubGlobal('fetch', fetch);
+    const { fetchLogs } = await load();
+    expect(await settle(fetchLogs())).toEqual({ value: { coffee: [['a']], tea: [['b']] } });
+  });
+
+  it('fails when the retry fails too', async () => {
+    vi.useFakeTimers();
+    const fetch = vi.fn(async () => new Response('', { status: 503 }));
+    vi.stubGlobal('fetch', fetch);
+    const { fetchLogs } = await load();
+    const outcome = await settle(fetchLogs());
+    expect(outcome).toHaveProperty('error.message', 'Sheets request failed: 503');
+    expect(fetch).toHaveBeenCalledTimes(2);
   });
 
   it('fails when a tab comes back empty', async () => {
