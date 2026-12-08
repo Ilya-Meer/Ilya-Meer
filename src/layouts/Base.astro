@@ -1,8 +1,10 @@
 ---
 import { Font } from 'astro:assets';
 import '../styles/global.css';
+import Analytics from '../components/Analytics.astro';
 import Footer from '../components/Footer.astro';
 import Header, { type Current } from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../lib/site';
 import { plainTitle } from '../lib/titles';
 
 interface Props {
@@ -14,31 +16,30 @@ interface Props {
   serif?: boolean;
 }
 
-const DEFAULT_DESCRIPTION =
-  "Hi there! I'm Ilya Meerovich, a software engineer based in Vancouver, BC.";
-
-const { title, description = DEFAULT_DESCRIPTION, current, serif = false } = Astro.props;
+const { title, description = SITE_DESCRIPTION, current, serif = false } = Astro.props;
 
 // Preload the upright faces visible on first paint; italics load when used.
 const upright = [
   { weight: 400, style: 'normal' },
   { weight: 500, style: 'normal' },
 ] as const;
-const fullTitle = title ? `${plainTitle(title)} — Ilya Meerovich` : 'Ilya Meerovich';
+const fullTitle = title ? `${plainTitle(title)} — ${SITE_TITLE}` : SITE_TITLE;
 ---
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description || DEFAULT_DESCRIPTION} />
+    <meta name="description" content={description || SITE_DESCRIPTION} />
     <Font cssVariable="--sans" preload={[...upright]} />
     <Font cssVariable="--mono" preload={[...upright]} />
     <Font cssVariable="--serif" preload={serif ? [upright[0]] : false} />
+    <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href="/rss.xml" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <meta name="theme-color" content="#F5F6F4" />
     <slot name="head" />
+    <Analytics />
   </head>
   <body>
     <div class="container">
