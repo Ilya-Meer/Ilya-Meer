@@ -1,0 +1,9 @@
+---
+// Umami counts visits to the live site only. Netlify sets CONTEXT to
+// production, deploy-preview or branch-deploy; local builds leave it unset.
+const websiteId = process.env.UMAMI_WEBSITE_ID;
+const enabled = process.env.CONTEXT === 'production' && Boolean(websiteId);
+---
+{enabled && (
+  <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={websiteId}></script>
+)}
