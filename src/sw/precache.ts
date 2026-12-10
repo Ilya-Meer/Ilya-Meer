@@ -1,16 +1,22 @@
 // Decides which built files the service worker downloads on install, so the
 // site can be read offline. Runs at build time, over the files in dist/.
 
-/** Never saved in advance: the worker itself, source maps and the feed (readers fetch it directly). */
-const NEVER = /^(?:sw\.js|rss\.xml)$|\.map$/;
+/**
+ * The kinds of file pages load. Nothing else is saved in advance: photos are
+ * saved the first time they're viewed, to keep the first visit light, and
+ * files no page uses (the feed, robots.txt, the curl business card) aren't
+ * needed offline.
+ */
+const PAGE_OR_ASSET = /\.(?:html|css|js|woff2|svg|ico|webmanifest)$/;
 
-/** Photos are saved the first time they're viewed instead, to keep the first visit light. */
-const PHOTO = /\.(?:avif|gif|jpe?g|png|webp)$/i;
+/** The worker itself is a .js file, but caching it would stop it updating. */
+const WORKER = 'sw.js';
 
 /** The URL a browser requests for a file in dist/: folders' index.html files are served at the folder. */
 export function urlForFile(path: string): string {
   if (path === 'index.html') return '/';
-  if (path.endsWith('/index.html')) return `/${path.slice(0, -'index.html'.length)}`;
+  if (path.endsWith('/index.html'))
+    return `/${path.slice(0, -'index.html'.length)}`;
   return `/${path}`;
 }
 
@@ -23,12 +29,19 @@ export interface Precache {
 }
 
 /** Which of the built files to save in advance. `path` is relative to dist/. */
-export function selectPrecache(files: { path: string; size: number }[], maxBytes = 500_000): Precache {
-  const wanted = files.filter(({ path }) => !NEVER.test(path) && !PHOTO.test(path));
+export function selectPrecache(
+  files: { path: string; size: number }[],
+  maxBytes = 500_000
+): Precache {
+  const wanted = files.filter(
+    ({ path }) => PAGE_OR_ASSET.test(path) && path !== WORKER
+  );
   const fits = wanted.filter(({ size }) => size <= maxBytes);
   return {
     urls: fits.map(({ path }) => urlForFile(path)).sort(),
-    skipped: wanted.filter(({ size }) => size > maxBytes).map(({ path }) => path),
+    skipped: wanted
+      .filter(({ size }) => size > maxBytes)
+      .map(({ path }) => path),
     totalBytes: fits.reduce((sum, { size }) => sum + size, 0),
   };
 }
