@@ -4,6 +4,7 @@ import PageTitle from '../components/PageTitle.astro';
 import Title from '../components/Title.astro';
 import Base from '../layouts/Base.astro';
 import { formatPostDate, isoDate } from '../lib/dates';
+import { pageDescription } from '../lib/meta';
 import { getPosts, nextPost, previousPost, type Post } from '../lib/posts';
 import '../styles/prose.css';
 
@@ -24,7 +25,13 @@ interface Props {
 const { post, previous, next } = Astro.props;
 const { Content } = await render(post);
 ---
-<Base title={post.data.title} description={post.data.description} current="writing" serif>
+<Base
+  title={post.data.title}
+  description={pageDescription(post.data.description, post.rendered?.html ?? '')}
+  type="article"
+  current="writing"
+  serif
+>
   <article>
     <header>
       <time class="mono" datetime={isoDate(post.data.date)}>{formatPostDate(post.data.date)}</time>
