@@ -7,7 +7,9 @@ describe('parseTeaRow', () => {
     const entry = parseTeaRow(fixture[0]);
     expect(entry.date).toBe('2026-11-15');
     expect(entry.name).toBe('Orientalism and the Generated Image');
-    expect(entry.wetLeaf).toBe('Strawberry Shortcake / Sweet Hay / Clove / Rose');
+    expect(entry.wetLeaf).toBe(
+      'Strawberry Shortcake / Sweet Hay / Clove / Rose'
+    );
     expect(entry.dryLeaf).toBe('-/-');
     expect(entry).not.toHaveProperty('source');
   });
@@ -19,7 +21,11 @@ describe('parseTeaRow', () => {
 
 describe('parseTea', () => {
   it('puts the newest first and skips blank rows', () => {
-    const entries = parseTea([['2025-07-27', 'old'], [], ['2026-11-15', 'new']]);
+    const entries = parseTea([
+      ['2025-07-27', 'old'],
+      [],
+      ['2026-11-15', 'new'],
+    ]);
     expect(entries.map((e) => e.name)).toEqual(['new', 'old']);
   });
 });

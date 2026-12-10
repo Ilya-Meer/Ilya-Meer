@@ -14,9 +14,13 @@ export function absolutise(html: string, base: string): string {
   // Find real tags first, then the attributes inside them. A code block that
   // shows HTML escapes its brackets (&lt;img …&gt;), so it never matches here.
   return html.replace(/<[a-z][^>]*>/gi, (tag) =>
-    tag.replace(/(\s(?:src|href)=")([^"]*)"/g, (attribute, start: string, value: string) =>
-      WORKS_ANYWHERE.test(value) ? attribute : `${start}${new URL(value, base).href}"`,
-    ),
+    tag.replace(
+      /(\s(?:src|href)=")([^"]*)"/g,
+      (attribute, start: string, value: string) =>
+        WORKS_ANYWHERE.test(value)
+          ? attribute
+          : `${start}${new URL(value, base).href}"`
+    )
   );
 }
 
@@ -30,11 +34,18 @@ export function feedContent(html: string, base: string): string {
 
 /** Plain text made safe to read as HTML. */
 function escapeHtml(text: string): string {
-  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
 }
 
 /** One feed item; `html` is the post's rendered body. */
-export function feedItem(post: Post, html: string, site: string | URL): RSSFeedItem {
+export function feedItem(
+  post: Post,
+  html: string,
+  site: string | URL
+): RSSFeedItem {
   const link = new URL(`/${post.id}/`, site).href;
   return {
     title: plainTitle(post.data.title),

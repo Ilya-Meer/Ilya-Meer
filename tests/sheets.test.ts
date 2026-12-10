@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const ok = (coffee: string[][], tea: string[][]) =>
   new Response(
     JSON.stringify({ valueRanges: [{ values: coffee }, { values: tea }] }),
-    { status: 200 },
+    { status: 200 }
   );
 
 // fetchLogs memoises in a module-level promise, so each test imports a fresh copy.
@@ -28,7 +28,7 @@ describe('fetchLogs', () => {
   const settle = async <T>(promise: Promise<T>) => {
     const outcome = promise.then(
       (value) => ({ value }),
-      (error: Error) => ({ error }),
+      (error: Error) => ({ error })
     );
     await vi.runAllTimersAsync();
     return outcome;
@@ -56,7 +56,9 @@ describe('fetchLogs', () => {
       .mockResolvedValueOnce(ok([['a']], [['b']]));
     vi.stubGlobal('fetch', fetch);
     const { fetchLogs } = await load();
-    expect(await settle(fetchLogs())).toEqual({ value: { coffee: [['a']], tea: [['b']] } });
+    expect(await settle(fetchLogs())).toEqual({
+      value: { coffee: [['a']], tea: [['b']] },
+    });
     expect(fetch).toHaveBeenCalledTimes(2);
   });
 
@@ -68,7 +70,9 @@ describe('fetchLogs', () => {
       .mockResolvedValueOnce(ok([['a']], [['b']]));
     vi.stubGlobal('fetch', fetch);
     const { fetchLogs } = await load();
-    expect(await settle(fetchLogs())).toEqual({ value: { coffee: [['a']], tea: [['b']] } });
+    expect(await settle(fetchLogs())).toEqual({
+      value: { coffee: [['a']], tea: [['b']] },
+    });
   });
 
   it('fails when the retry fails too', async () => {
@@ -77,14 +81,22 @@ describe('fetchLogs', () => {
     vi.stubGlobal('fetch', fetch);
     const { fetchLogs } = await load();
     const outcome = await settle(fetchLogs());
-    expect(outcome).toHaveProperty('error.message', 'Sheets request failed: 503');
+    expect(outcome).toHaveProperty(
+      'error.message',
+      'Sheets request failed: 503'
+    );
     expect(fetch).toHaveBeenCalledTimes(2);
   });
 
   it('fails when a tab comes back empty', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => ok([['a']], [])));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ok([['a']], []))
+    );
     const { fetchLogs, TEA_TAB } = await load();
-    await expect(fetchLogs()).rejects.toThrow(`Sheet tab ${TEA_TAB} returned no rows`);
+    await expect(fetchLogs()).rejects.toThrow(
+      `Sheet tab ${TEA_TAB} returned no rows`
+    );
   });
 
   it('makes one request for both tabs, however often it is called', async () => {

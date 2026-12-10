@@ -31,20 +31,35 @@ export default defineConfig({
     format: 'directory',
   },
   fonts: [
-    plex('IBM Plex Sans', '--sans', ['system-ui', 'sans-serif'], [
-      ['plex-sans-400', 400],
-      ['plex-sans-500', 500],
-      ['plex-sans-400-italic', 400, 'italic'],
-    ]),
-    plex('IBM Plex Serif', '--serif', ['Georgia', 'serif'], [
-      ['plex-serif-400', 400],
-      ['plex-serif-500', 500],
-      ['plex-serif-400-italic', 400, 'italic'],
-    ]),
-    plex('IBM Plex Mono', '--mono', ['ui-monospace', 'monospace'], [
-      ['plex-mono-400', 400],
-      ['plex-mono-500', 500],
-    ]),
+    plex(
+      'IBM Plex Sans',
+      '--sans',
+      ['system-ui', 'sans-serif'],
+      [
+        ['plex-sans-400', 400],
+        ['plex-sans-500', 500],
+        ['plex-sans-400-italic', 400, 'italic'],
+      ]
+    ),
+    plex(
+      'IBM Plex Serif',
+      '--serif',
+      ['Georgia', 'serif'],
+      [
+        ['plex-serif-400', 400],
+        ['plex-serif-500', 500],
+        ['plex-serif-400-italic', 400, 'italic'],
+      ]
+    ),
+    plex(
+      'IBM Plex Mono',
+      '--mono',
+      ['ui-monospace', 'monospace'],
+      [
+        ['plex-mono-400', 400],
+        ['plex-mono-500', 500],
+      ]
+    ),
   ],
   markdown: {
     shikiConfig: {

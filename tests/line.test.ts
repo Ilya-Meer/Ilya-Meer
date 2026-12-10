@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { LINE_PRESETS, linePath, lineSvg, noise } from '../src/lib/line';
 
 const points = (d: string) =>
-  [...d.matchAll(/[ML](\d+) (-?[\d.]+)/g)].map((m) => ({ x: Number(m[1]), y: m[2] }));
+  [...d.matchAll(/[ML](\d+) (-?[\d.]+)/g)].map((m) => ({
+    x: Number(m[1]),
+    y: m[2],
+  }));
 
 describe('noise', () => {
   it('is deterministic', () => {

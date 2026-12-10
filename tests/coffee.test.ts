@@ -70,12 +70,25 @@ describe('parseCoffeeRow', () => {
   });
 
   it('keeps an elevation range', () => {
-    expect(parseCoffeeRow(['X', 'Y', '', '1300-1650']).elevation).toBe('1300-1650masl');
+    expect(parseCoffeeRow(['X', 'Y', '', '1300-1650']).elevation).toBe(
+      '1300-1650masl'
+    );
   });
 });
 
 describe('parseCoffee', () => {
-  const row = (name: string, date: string) => [name, '', '', '', '', '', '', '', '', date];
+  const row = (name: string, date: string) => [
+    name,
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    date,
+  ];
 
   it('puts the newest first, later rows first on the same date, and skips blank rows', () => {
     const entries = parseCoffee([

@@ -30,7 +30,13 @@ const WIDTH = 1000;
 const STEP = 4;
 
 /** SVG path data for the line over a 1000-unit-wide viewBox. */
-export function linePath({ t, height, frequency, amplitude, fade }: LineOptions): string {
+export function linePath({
+  t,
+  height,
+  frequency,
+  amplitude,
+  fade,
+}: LineOptions): string {
   const parts: string[] = [];
   for (let x = 0; x <= WIDTH; x += STEP) {
     const p = (x / WIDTH) * frequency + t;

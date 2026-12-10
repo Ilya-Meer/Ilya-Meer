@@ -9,7 +9,8 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../lib/site';
 
 export async function GET(context: APIContext) {
   const site = context.site;
-  if (!site) throw new Error('`site` must be set in astro.config.mjs for the feed');
+  if (!site)
+    throw new Error('`site` must be set in astro.config.mjs for the feed');
 
   // The container renders a post's body outside a page, the same way the
   // page does, so its images come out as the optimised /_astro/ files.
@@ -18,7 +19,7 @@ export async function GET(context: APIContext) {
     (await getPosts()).map(async (post) => {
       const { Content } = await render(post);
       return feedItem(post, await container.renderToString(Content), site);
-    }),
+    })
   );
 
   return rss({

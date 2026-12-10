@@ -8,14 +8,24 @@ const POST_URL = `${SITE}/carrier/`;
 
 describe('absolutise', () => {
   it('makes root-relative src and href absolute', () => {
-    expect(absolutise('<img src="/_astro/a.jpg"><a href="/writing/">all</a>', POST_URL)).toBe(
-      `<img src="${SITE}/_astro/a.jpg"><a href="${SITE}/writing/">all</a>`,
+    expect(
+      absolutise(
+        '<img src="/_astro/a.jpg"><a href="/writing/">all</a>',
+        POST_URL
+      )
+    ).toBe(
+      `<img src="${SITE}/_astro/a.jpg"><a href="${SITE}/writing/">all</a>`
     );
   });
 
   it('resolves paths relative to the post', () => {
-    expect(absolutise('<a href="../tea/">tea</a><a href="notes/">notes</a>', POST_URL)).toBe(
-      `<a href="${SITE}/tea/">tea</a><a href="${SITE}/carrier/notes/">notes</a>`,
+    expect(
+      absolutise(
+        '<a href="../tea/">tea</a><a href="notes/">notes</a>',
+        POST_URL
+      )
+    ).toBe(
+      `<a href="${SITE}/tea/">tea</a><a href="${SITE}/carrier/notes/">notes</a>`
     );
   });
 
@@ -26,9 +36,9 @@ describe('absolutise', () => {
   });
 
   it('keeps the other attributes of a tag as they were', () => {
-    expect(absolutise('<img alt="A cup" src="/_astro/a.jpg" width="719">', POST_URL)).toBe(
-      `<img alt="A cup" src="${SITE}/_astro/a.jpg" width="719">`,
-    );
+    expect(
+      absolutise('<img alt="A cup" src="/_astro/a.jpg" width="719">', POST_URL)
+    ).toBe(`<img alt="A cup" src="${SITE}/_astro/a.jpg" width="719">`);
   });
 
   it('changes attributes inside tags only, not text that looks like one', () => {
@@ -41,11 +51,15 @@ describe('absolutise', () => {
 describe('feedContent', () => {
   it('replaces the moving line with a plain rule', () => {
     const html = `<p>Body.</p>${lineSvg('post')}<h3>References</h3>`;
-    expect(feedContent(html, POST_URL)).toBe('<p>Body.</p><hr><h3>References</h3>');
+    expect(feedContent(html, POST_URL)).toBe(
+      '<p>Body.</p><hr><h3>References</h3>'
+    );
   });
 
   it('makes links absolute', () => {
-    expect(feedContent('<img src="/_astro/a.jpg">', POST_URL)).toBe(`<img src="${SITE}/_astro/a.jpg">`);
+    expect(feedContent('<img src="/_astro/a.jpg">', POST_URL)).toBe(
+      `<img src="${SITE}/_astro/a.jpg">`
+    );
   });
 });
 
@@ -53,7 +67,11 @@ describe('feedItem', () => {
   const post = (description: string) =>
     ({
       id: 'carrier',
-      data: { title: 'Reading _A Pattern Language_', date: new Date('2024-03-01'), description },
+      data: {
+        title: 'Reading _A Pattern Language_',
+        date: new Date('2024-03-01'),
+        description,
+      },
     }) as Post;
   const html = `<p>First paragraph.</p><p>Second.</p>${lineSvg('post')}<p><a href="/tea/">tea</a></p>`;
 
@@ -68,12 +86,19 @@ describe('feedItem', () => {
   });
 
   it('escapes the description, since readers treat it as HTML', () => {
-    const code = '<p>Branches look like <code>dev/&lt;name&gt;/AB-12</code> &amp; so on.</p>';
-    expect(feedItem(post(''), code, SITE).description).toBe('Branches look like dev/&lt;name&gt;/AB-12 &amp; so on.');
-    expect(feedItem(post('Fish & <chips>'), code, SITE).description).toBe('Fish &amp; &lt;chips&gt;');
+    const code =
+      '<p>Branches look like <code>dev/&lt;name&gt;/AB-12</code> &amp; so on.</p>';
+    expect(feedItem(post(''), code, SITE).description).toBe(
+      'Branches look like dev/&lt;name&gt;/AB-12 &amp; so on.'
+    );
+    expect(feedItem(post('Fish & <chips>'), code, SITE).description).toBe(
+      'Fish &amp; &lt;chips&gt;'
+    );
   });
 
   it("uses the post's own description when it has one", () => {
-    expect(feedItem(post('About metaphors.'), html, SITE).description).toBe('About metaphors.');
+    expect(feedItem(post('About metaphors.'), html, SITE).description).toBe(
+      'About metaphors.'
+    );
   });
 });

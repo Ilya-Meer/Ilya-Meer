@@ -16,7 +16,18 @@ export interface TeaEntry {
 
 /** One sheet row. The eleventh column, the source, isn't shown and is dropped. */
 export function parseTeaRow(row: string[]): TeaEntry {
-  const [date, name, producer, year, origin, purchaseLocation, dryLeaf, wetLeaf, inTheCup, notes] = row;
+  const [
+    date,
+    name,
+    producer,
+    year,
+    origin,
+    purchaseLocation,
+    dryLeaf,
+    wetLeaf,
+    inTheCup,
+    notes,
+  ] = row;
   return {
     date: display(date),
     name: display(name),
