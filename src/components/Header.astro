@@ -2,10 +2,17 @@
 export type Current = 'writing' | 'tea' | 'coffee';
 
 interface Props {
+  /** The page being shown is this nav item's page. */
   current?: Current;
+  /** The page being shown is inside this nav item's section (an essay, under writing). */
+  section?: Current;
 }
 
-const { current } = Astro.props;
+const { current, section } = Astro.props;
+
+/** "page" for the nav item's own page, "true" (current item in the set) for a page inside its section. */
+const ariaCurrent = (key?: string) =>
+  !key ? undefined : key === current ? 'page' : key === section ? 'true' : undefined;
 
 const nav = [
   { label: 'writing', href: '/writing/', key: 'writing' },
@@ -24,7 +31,7 @@ const external = (href: string) => href.startsWith('http');
     {nav.map((item) => (
       <a
         href={item.href}
-        aria-current={item.key && item.key === current ? 'page' : undefined}
+        aria-current={ariaCurrent(item.key)}
         target={external(item.href) ? '_blank' : undefined}
         rel={external(item.href) ? 'noopener' : undefined}
       >
@@ -72,7 +79,7 @@ const external = (href: string) => href.startsWith('http');
     white-space: nowrap;
   }
 
-  a[aria-current='page'] {
+  a[aria-current] {
     text-decoration-line: underline;
     text-underline-offset: 6px;
   }

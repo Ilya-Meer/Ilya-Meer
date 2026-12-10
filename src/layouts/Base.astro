@@ -15,11 +15,13 @@ interface Props {
   /** For link previews: posts are articles, every other page a website. */
   type?: 'website' | 'article';
   current?: Current;
+  /** For pages inside a nav section, e.g. essays under writing. */
+  section?: Current;
   /** Preload the serif face too: for pages whose body is set in it (essays). */
   serif?: boolean;
 }
 
-const { title, description, type = 'website', current, serif = false } = Astro.props;
+const { title, description, type = 'website', current, section, serif = false } = Astro.props;
 
 // Preload the upright faces visible on first paint; italics load when used.
 const upright = [
@@ -54,7 +56,7 @@ const social = socialTags({
   </head>
   <body>
     <div class="container">
-      <Header current={current} />
+      <Header current={current} section={section} />
       <main>
         <slot />
       </main>
