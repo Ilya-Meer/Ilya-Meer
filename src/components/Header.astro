@@ -14,8 +14,8 @@ const nav = [
 ];
 ---
 <header class="mono">
-  <a class="home" href="/" aria-label="Ilya Meerovich, home">
-    <span class="full">ilya meerovich</span><span class="short">ilya m.</span>
+  <a class="home" href="/">
+    <span class="full">ilya meerovich</span><span class="short">ilya m.</span><span class="visually-hidden">, home</span>
   </a>
   <nav aria-label="Main">
     {nav.map((item) => (
@@ -52,6 +52,16 @@ const nav = [
 
   .short {
     display: none;
+  }
+
+  /* Read out by screen readers, not shown. */
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   a[aria-current='page'] {
