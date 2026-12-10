@@ -30,6 +30,17 @@ describe('Header', () => {
     expect(home).toMatch(/<span class="visually-hidden"[^>]*>, home<\/span>/);
   });
 
+  it('opens GitHub and LinkedIn in a new tab, and site pages in the same one', async () => {
+    const html = await container.renderToString(Header);
+    const link = (href: string) => anchors(html).find((a) => a.includes(`href="${href}"`)) ?? '';
+    for (const href of ['https://github.com/Ilya-Meer/', 'https://www.linkedin.com/in/ilya-meerovich/']) {
+      expect(link(href)).toContain('target="_blank"');
+      expect(link(href)).toContain('rel="noopener"');
+    }
+    expect(link('/writing/')).not.toContain('target=');
+    expect(link('/')).not.toContain('target=');
+  });
+
   it('marks nothing when there is no current page', async () => {
     const html = await container.renderToString(Header);
     expect(html).not.toContain('aria-current');
@@ -42,5 +53,13 @@ describe('Footer', () => {
     expect(html).toContain(`© 2019–${new Date().getUTCFullYear()}`);
     expect(html).toContain('href="/rss.xml"');
     expect(html.toLowerCase()).not.toContain('tasting notes');
+  });
+
+  it('opens the source link on GitHub in a new tab, and the feed in the same one', async () => {
+    const html = await container.renderToString(Footer);
+    const link = (href: string) => anchors(html).find((a) => a.includes(`href="${href}"`)) ?? '';
+    expect(link('https://github.com/Ilya-Meer/Ilya-Meer')).toContain('target="_blank"');
+    expect(link('https://github.com/Ilya-Meer/Ilya-Meer')).toContain('rel="noopener"');
+    expect(link('/rss.xml')).not.toContain('target=');
   });
 });
