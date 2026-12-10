@@ -7,11 +7,11 @@ function fakeWindow({
   supported = true,
   register = vi.fn(async () => ({})),
 } = {}) {
-  const listeners: Record<string, () => void> = {};
+  const listeners: Record<string, () => unknown> = {};
   const win = {
     document: { readyState },
     navigator: supported ? { serviceWorker: { register } } : {},
-    addEventListener: (type: string, listener: () => void) =>
+    addEventListener: (type: string, listener: () => unknown) =>
       (listeners[type] = listener),
   };
   return {
