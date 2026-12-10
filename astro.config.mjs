@@ -1,6 +1,7 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
 import { referencesLine } from './src/markdown/references.ts';
+import { serviceWorker } from './src/sw/integration.ts';
 import codeTheme from './src/styles/shiki-theme.json' with { type: 'json' };
 
 // IBM Plex, Latin subset, self-hosted (licence in public/fonts/OFL.txt).
@@ -24,6 +25,8 @@ const plex = (name, cssVariable, fallbacks, faces) => ({
 export default defineConfig({
   site: 'https://www.ilyameerovich.com',
   trailingSlash: 'always',
+  // Writes dist/sw.js after each build, for offline reading.
+  integrations: [serviceWorker()],
   build: {
     format: 'directory',
   },
