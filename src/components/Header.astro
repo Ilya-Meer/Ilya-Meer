@@ -12,6 +12,9 @@ const nav = [
   { label: 'github', href: 'https://github.com/Ilya-Meer/' },
   { label: 'linkedin', href: 'https://www.linkedin.com/in/ilya-meerovich/' },
 ];
+
+/** Other sites (GitHub, LinkedIn) open in a new tab; this site's pages don't. */
+const external = (href: string) => href.startsWith('http');
 ---
 <header class="mono">
   <a class="home" href="/">
@@ -19,7 +22,12 @@ const nav = [
   </a>
   <nav aria-label="Main">
     {nav.map((item) => (
-      <a href={item.href} aria-current={item.key && item.key === current ? 'page' : undefined}>
+      <a
+        href={item.href}
+        aria-current={item.key && item.key === current ? 'page' : undefined}
+        target={external(item.href) ? '_blank' : undefined}
+        rel={external(item.href) ? 'noopener' : undefined}
+      >
         {item.label}
       </a>
     ))}
