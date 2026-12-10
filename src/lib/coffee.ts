@@ -32,7 +32,18 @@ function splitOrigin(cell: string | undefined): Record<string, string> {
 
 /** One sheet row. Columns: name, roaster, origin, elevation, varietal, process, tasting notes, other notes, purchase location, date first consumed. */
 export function parseCoffeeRow(row: string[]): CoffeeEntry {
-  const [name, roaster, originCell, elevation, varietal, process, tastingNotes, otherNotes, purchaseLocation, date] = row;
+  const [
+    name,
+    roaster,
+    originCell,
+    elevation,
+    varietal,
+    process,
+    tastingNotes,
+    otherNotes,
+    purchaseLocation,
+    date,
+  ] = row;
   const origin = splitOrigin(originCell);
   return {
     name: display(name),

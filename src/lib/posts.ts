@@ -14,19 +14,27 @@ export async function getPosts(): Promise<Post[]> {
 }
 
 /** The post published before the one with `id`, given posts sorted newest first. */
-export function previousPost<T extends Dated>(posts: T[], id: string): T | undefined {
+export function previousPost<T extends Dated>(
+  posts: T[],
+  id: string
+): T | undefined {
   const index = posts.findIndex((post) => post.id === id);
   return index === -1 ? undefined : posts[index + 1];
 }
 
 /** The post published after the one with `id`, given posts sorted newest first. */
-export function nextPost<T extends Dated>(posts: T[], id: string): T | undefined {
+export function nextPost<T extends Dated>(
+  posts: T[],
+  id: string
+): T | undefined {
   const index = posts.findIndex((post) => post.id === id);
   return index > 0 ? posts[index - 1] : undefined;
 }
 
 /** Posts grouped by UTC year, newest year first, keeping their order within each year. */
-export function groupByYear<T extends Dated>(posts: T[]): { year: number; posts: T[] }[] {
+export function groupByYear<T extends Dated>(
+  posts: T[]
+): { year: number; posts: T[] }[] {
   const groups: { year: number; posts: T[] }[] = [];
   for (const post of posts) {
     const year = post.data.date.getUTCFullYear();

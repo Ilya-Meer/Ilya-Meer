@@ -19,12 +19,17 @@ if (wall) {
 
 function arrange(wall: HTMLElement) {
   const paragraph = wall.querySelector('p')!;
-  const notes: Note[] = [...paragraph.querySelectorAll<HTMLElement>('[data-note]')].map((el) => ({
+  const notes: Note[] = [
+    ...paragraph.querySelectorAll<HTMLElement>('[data-note]'),
+  ].map((el) => ({
     text: el.textContent ?? '',
     favourite: el.hasAttribute('data-favourite'),
   }));
 
-  const picks = sample(notes.filter((note) => note.favourite), COUNT);
+  const picks = sample(
+    notes.filter((note) => note.favourite),
+    COUNT
+  );
   const rest = shuffle(notes.filter((note) => !picks.includes(note)));
 
   // How many notes fit above the fade, before the picks go in.
@@ -81,5 +86,7 @@ function readableCount(wall: HTMLElement, paragraph: HTMLElement): number {
 
 function allReadable(wall: HTMLElement, paragraph: HTMLElement): boolean {
   const bottom = clearBottom(wall);
-  return [...paragraph.querySelectorAll('.lit')].every((span) => isReadable(span, bottom));
+  return [...paragraph.querySelectorAll('.lit')].every((span) =>
+    isReadable(span, bottom)
+  );
 }

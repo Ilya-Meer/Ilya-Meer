@@ -30,7 +30,11 @@ export interface WallNote {
 const MAX_WORDS = 5;
 const brands = new Map(BRAND_NAMES.map((name) => [name.toLowerCase(), name]));
 /** Comparison key: lowercase, without accents (the sheet may write "curacao" for "curaçao"). */
-const key = (note: string) => note.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+const key = (note: string) =>
+  note
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase();
 const highlighted = new Set(HIGHLIGHTED.map(key));
 
 /** Lowercase, except brand names, which keep their own capitalisation. */
@@ -48,7 +52,9 @@ const EMPTY = new Set(['-/-', 'n/a']);
 
 /** Notes are separated by " / "; a slash without spaces (as in N/A) isn't a separator. */
 function notesIn(cell: string): string[] {
-  return EMPTY.has(cell.trim().toLowerCase()) ? [] : cell.split(/\s+\/\s+/).map(normalise);
+  return EMPTY.has(cell.trim().toLowerCase())
+    ? []
+    : cell.split(/\s+\/\s+/).map(normalise);
 }
 
 /**
@@ -65,7 +71,8 @@ export function buildWall(tea: TeaEntry[], coffee: CoffeeEntry[]): WallNote[] {
   const wall: WallNote[] = [];
   for (const text of cells.flatMap(notesIn)) {
     const k = key(text);
-    if (text === '' || text.split(' ').length > MAX_WORDS || seen.has(k)) continue;
+    if (text === '' || text.split(' ').length > MAX_WORDS || seen.has(k))
+      continue;
     seen.add(k);
     wall.push({ text, highlighted: highlighted.has(k) });
   }

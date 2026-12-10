@@ -5,7 +5,10 @@ import { join } from 'node:path';
 import { missingUrls } from './urls.mjs';
 
 const listFile = new URL('./legacy-urls.txt', import.meta.url);
-const urls = readFileSync(listFile, 'utf8').split('\n').map((line) => line.trim()).filter(Boolean);
+const urls = readFileSync(listFile, 'utf8')
+  .split('\n')
+  .map((line) => line.trim())
+  .filter(Boolean);
 const missing = missingUrls(urls, (path) => existsSync(join('dist', path)));
 
 if (missing.length > 0) {

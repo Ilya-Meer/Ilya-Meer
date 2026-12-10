@@ -18,7 +18,11 @@ export function referencesLine() {
       element: {
         filter: HEADINGS,
         visit(node, ctx) {
-          if (placed || ctx.textContent(node).trim().toLowerCase() !== 'references') return;
+          if (
+            placed ||
+            ctx.textContent(node).trim().toLowerCase() !== 'references'
+          )
+            return;
           ctx.insertBefore(node, line);
           placed = true;
         },

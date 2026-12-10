@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { groupByYear, nextPost, previousPost } from '../src/lib/posts';
 
-const post = (id: string, date: string) => ({ id, data: { date: new Date(date) } });
+const post = (id: string, date: string) => ({
+  id,
+  data: { date: new Date(date) },
+});
 // Newest first, as getPosts() returns them.
 const posts = [
   post('newest', '2026-01-31T13:21:11Z'),

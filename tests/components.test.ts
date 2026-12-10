@@ -13,8 +13,12 @@ const anchors = (html: string) => html.match(/<a\b[^>]*>/g) ?? [];
 
 describe('Header', () => {
   it('marks only the current page in the nav', async () => {
-    const html = await container.renderToString(Header, { props: { current: 'writing' } });
-    const current = anchors(html).filter((a) => a.includes('aria-current="page"'));
+    const html = await container.renderToString(Header, {
+      props: { current: 'writing' },
+    });
+    const current = anchors(html).filter((a) =>
+      a.includes('aria-current="page"')
+    );
     expect(current).toHaveLength(1);
     expect(current[0]).toContain('href="/writing/"');
   });
@@ -32,8 +36,12 @@ describe('Header', () => {
 
   it('opens GitHub and LinkedIn in a new tab, and site pages in the same one', async () => {
     const html = await container.renderToString(Header);
-    const link = (href: string) => anchors(html).find((a) => a.includes(`href="${href}"`)) ?? '';
-    for (const href of ['https://github.com/Ilya-Meer/', 'https://www.linkedin.com/in/ilya-meerovich/']) {
+    const link = (href: string) =>
+      anchors(html).find((a) => a.includes(`href="${href}"`)) ?? '';
+    for (const href of [
+      'https://github.com/Ilya-Meer/',
+      'https://www.linkedin.com/in/ilya-meerovich/',
+    ]) {
       expect(link(href)).toContain('target="_blank"');
       expect(link(href)).toContain('rel="noopener"');
     }
@@ -57,9 +65,14 @@ describe('Footer', () => {
 
   it('opens the source link on GitHub in a new tab, and the feed in the same one', async () => {
     const html = await container.renderToString(Footer);
-    const link = (href: string) => anchors(html).find((a) => a.includes(`href="${href}"`)) ?? '';
-    expect(link('https://github.com/Ilya-Meer/Ilya-Meer')).toContain('target="_blank"');
-    expect(link('https://github.com/Ilya-Meer/Ilya-Meer')).toContain('rel="noopener"');
+    const link = (href: string) =>
+      anchors(html).find((a) => a.includes(`href="${href}"`)) ?? '';
+    expect(link('https://github.com/Ilya-Meer/Ilya-Meer')).toContain(
+      'target="_blank"'
+    );
+    expect(link('https://github.com/Ilya-Meer/Ilya-Meer')).toContain(
+      'rel="noopener"'
+    );
     expect(link('/rss.xml')).not.toContain('target=');
   });
 });

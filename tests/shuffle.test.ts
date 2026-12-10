@@ -25,7 +25,9 @@ describe('shuffle', () => {
   });
 
   it('gives different orders for different random sequences', () => {
-    expect(shuffle(letters, seeded(1))).not.toEqual(shuffle(letters, seeded(2)));
+    expect(shuffle(letters, seeded(1))).not.toEqual(
+      shuffle(letters, seeded(2))
+    );
   });
 });
 
@@ -57,7 +59,14 @@ describe('positions', () => {
 
 describe('placeAt', () => {
   it('puts each item at its final index, keeping the rest in order', () => {
-    expect(placeAt(['a', 'b', 'c', 'd'], ['X', 'Y'], [0, 3])).toEqual(['X', 'a', 'b', 'Y', 'c', 'd']);
+    expect(placeAt(['a', 'b', 'c', 'd'], ['X', 'Y'], [0, 3])).toEqual([
+      'X',
+      'a',
+      'b',
+      'Y',
+      'c',
+      'd',
+    ]);
   });
 
   it('appends items whose index is past the end', () => {

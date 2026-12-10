@@ -37,9 +37,12 @@ async function load(): Promise<Logs> {
   const url = `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values:batchGet?${params}`;
 
   const response = await fetchWithRetry(url);
-  if (!response.ok) throw new Error(`Sheets request failed: ${response.status}`);
+  if (!response.ok)
+    throw new Error(`Sheets request failed: ${response.status}`);
 
-  const { valueRanges } = (await response.json()) as { valueRanges: { values?: string[][] }[] };
+  const { valueRanges } = (await response.json()) as {
+    valueRanges: { values?: string[][] }[];
+  };
   const [coffee, tea] = [COFFEE_TAB, TEA_TAB].map((tab, i) => {
     const rows = valueRanges[i]?.values ?? [];
     if (rows.length === 0) throw new Error(`Sheet tab ${tab} returned no rows`);
@@ -86,7 +89,20 @@ export function newestFirst<T>(items: T[], dateOf: (item: T) => string): T[] {
   return items.toReversed().sort((a, b) => dateOf(b).localeCompare(dateOf(a)));
 }
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTHS = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
 
 /** "Sep 10, 2023" → "2023-09-10". Anything else is returned unchanged. */
 export function coffeeDate(value: string): string {

@@ -17,6 +17,8 @@ describe('distPathFor', () => {
 
 describe('missingUrls', () => {
   it('returns the URLs whose output file does not exist, in order', () => {
-    expect(missingUrls(['/', '/a/', '/b.txt'], (p: string) => p === 'index.html')).toEqual(['/a/', '/b.txt']);
+    expect(
+      missingUrls(['/', '/a/', '/b.txt'], (p: string) => p === 'index.html')
+    ).toEqual(['/a/', '/b.txt']);
   });
 });

@@ -22,7 +22,10 @@ function tick(now: number) {
   last = now;
   t += step * SPEED;
   for (const path of visible) {
-    path.setAttribute('d', linePath({ t, ...LINE_PRESETS[presets.get(path)!] }));
+    path.setAttribute(
+      'd',
+      linePath({ t, ...LINE_PRESETS[presets.get(path)!] })
+    );
   }
   frame = requestAnimationFrame(tick);
 }
@@ -48,7 +51,9 @@ const observer = new IntersectionObserver((entries) => {
   update();
 });
 
-for (const svg of document.querySelectorAll<SVGSVGElement>('svg.line[data-preset]')) {
+for (const svg of document.querySelectorAll<SVGSVGElement>(
+  'svg.line[data-preset]'
+)) {
   const path = svg.querySelector('path');
   const preset = svg.dataset.preset;
   if (!path || !preset || !(preset in LINE_PRESETS)) continue;

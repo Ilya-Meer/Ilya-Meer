@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { markdownToHtml } from 'satteri';
 import { referencesLine } from '../src/markdown/references';
 
-const render = (md: string) => markdownToHtml(md, { hastPlugins: [referencesLine()] }).html;
+const render = (md: string) =>
+  markdownToHtml(md, { hastPlugins: [referencesLine()] }).html;
 const count = (html: string) => html.split('class="line"').length - 1;
 
 describe('referencesLine', () => {

@@ -16,6 +16,8 @@ describe('titleParts', () => {
 
 describe('plainTitle', () => {
   it('removes the underscores', () => {
-    expect(plainTitle('Watching _The Matrix Resurrections_')).toBe('Watching The Matrix Resurrections');
+    expect(plainTitle('Watching _The Matrix Resurrections_')).toBe(
+      'Watching The Matrix Resurrections'
+    );
   });
 });
