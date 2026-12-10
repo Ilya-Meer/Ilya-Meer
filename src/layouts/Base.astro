@@ -49,6 +49,11 @@ const fullTitle = title ? `${plainTitle(title)} — ${SITE_TITLE}` : SITE_TITLE;
       </main>
       <Footer />
     </div>
+    <script>
+      import { registerServiceWorker } from '../scripts/register-sw';
+      // PROD is false under `npm run dev`, so no worker caches pages being edited.
+      if (import.meta.env.PROD) registerServiceWorker();
+    </script>
   </body>
 </html>
 
