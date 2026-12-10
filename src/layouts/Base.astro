@@ -4,6 +4,7 @@ import '../styles/global.css';
 import Analytics from '../components/Analytics.astro';
 import Footer from '../components/Footer.astro';
 import Header, { type Current } from '../components/Header.astro';
+import { socialTags } from '../lib/meta';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../lib/site';
 import { plainTitle } from '../lib/titles';
 
@@ -11,12 +12,14 @@ interface Props {
   /** Page title; omit on the homepage. Underscores mark italics and are removed here. */
   title?: string;
   description?: string;
+  /** For link previews: posts are articles, every other page a website. */
+  type?: 'website' | 'article';
   current?: Current;
   /** Preload the serif face too: for pages whose body is set in it (essays). */
   serif?: boolean;
 }
 
-const { title, description = SITE_DESCRIPTION, current, serif = false } = Astro.props;
+const { title, description, type = 'website', current, serif = false } = Astro.props;
 
 // Preload the upright faces visible on first paint; italics load when used.
 const upright = [
@@ -24,13 +27,21 @@ const upright = [
   { weight: 500, style: 'normal' },
 ] as const;
 const fullTitle = title ? `${plainTitle(title)} — ${SITE_TITLE}` : SITE_TITLE;
+const metaDescription = description || SITE_DESCRIPTION;
+const social = socialTags({
+  title: title ? plainTitle(title) : SITE_TITLE,
+  description: metaDescription,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  type,
+});
 ---
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description || SITE_DESCRIPTION} />
+    <meta name="description" content={metaDescription} />
+    {social.map((tag) => <meta {...{ [tag.attribute]: tag.key }} content={tag.content} />)}
     <Font cssVariable="--sans" preload={[...upright]} />
     <Font cssVariable="--mono" preload={[...upright]} />
     <Font cssVariable="--serif" preload={serif ? [upright[0]] : false} />
