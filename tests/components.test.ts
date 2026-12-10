@@ -19,12 +19,15 @@ describe('Header', () => {
     expect(current[0]).toContain('href="/writing/"');
   });
 
-  it('names the home link in full, with a short form for phones', async () => {
+  // The link's name is whatever text shows, plus a hidden ", home", so it
+  // always contains the visible words: voice control users say what they see.
+  it('names the home link by its visible text, plus a hidden ", home"', async () => {
     const html = await container.renderToString(Header);
-    const home = anchors(html).find((a) => a.includes('href="/"'));
-    expect(home).toContain('aria-label="Ilya Meerovich, home"');
-    expect(html).toContain('ilya meerovich');
-    expect(html).toContain('ilya m.');
+    const home = html.match(/<a\b[^>]*href="\/"[^>]*>[\s\S]*?<\/a>/)?.[0] ?? '';
+    expect(home).not.toContain('aria-label');
+    expect(home).toMatch(/<span class="full"[^>]*>ilya meerovich<\/span>/);
+    expect(home).toMatch(/<span class="short"[^>]*>ilya m\.<\/span>/);
+    expect(home).toMatch(/<span class="visually-hidden"[^>]*>, home<\/span>/);
   });
 
   it('marks nothing when there is no current page', async () => {
