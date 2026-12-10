@@ -75,6 +75,39 @@ describe('fetchLogs', () => {
     });
   });
 
+  /** A request that never answers, until its signal gives up on it. */
+  const hang = (_url: string, init?: RequestInit) =>
+    new Promise<Response>((_, reject) =>
+      init?.signal?.addEventListener('abort', () => reject(init.signal!.reason))
+    );
+
+  it('gives up on a request that hangs, and retries it once', async () => {
+    vi.useFakeTimers();
+    const fetch = vi
+      .fn()
+      .mockImplementationOnce(hang)
+      .mockResolvedValueOnce(ok([['a']], [['b']]));
+    vi.stubGlobal('fetch', fetch);
+    const { fetchLogs } = await load();
+    expect(await settle(fetchLogs())).toEqual({
+      value: { coffee: [['a']], tea: [['b']] },
+    });
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it('fails the build, saying why, when the retry hangs too', async () => {
+    vi.useFakeTimers();
+    const fetch = vi.fn(hang);
+    vi.stubGlobal('fetch', fetch);
+    const { fetchLogs } = await load();
+    const outcome = await settle(fetchLogs());
+    expect(outcome).toHaveProperty(
+      'error.message',
+      'Sheets request timed out after 30s'
+    );
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
   it('fails when the retry fails too', async () => {
     vi.useFakeTimers();
     const fetch = vi.fn(async () => new Response('', { status: 503 }));

@@ -37,10 +37,10 @@ async function load(): Promise<Logs> {
   const url = `https://sheets.googleapis.com/v4/spreadsheets/${sheetId}/values:batchGet?${params}`;
 
   const response = await fetchWithRetry(url);
-  if (!response.ok)
+  if (response.status >= 300)
     throw new Error(`Sheets request failed: ${response.status}`);
 
-  const { valueRanges } = (await response.json()) as {
+  const { valueRanges } = JSON.parse(response.body) as {
     valueRanges: { values?: string[][] }[];
   };
   const [coffee, tea] = [COFFEE_TAB, TEA_TAB].map((tab, i) => {
@@ -51,26 +51,51 @@ async function load(): Promise<Logs> {
   return { coffee, tea };
 }
 
+/** How long one request may take, reading the body included. Google usually answers in under a second. */
+const TIMEOUT_MS = 30_000;
+
 /** How long to wait before the one retry. */
 const RETRY_DELAY_MS = 2000;
 
-/**
- * Fetch, trying once more if Google has a brief outage: a network error or a
- * 5xx status. A client error (bad key, missing sheet) won't fix itself, so it
- * isn't retried; neither is a second failure, which fails the build as before.
- */
-async function fetchWithRetry(url: string): Promise<Response> {
-  try {
-    const response = await fetch(url);
-    if (response.status < 500) return response;
-  } catch {
-    // A network error: retry below.
-  }
-  await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
-  return fetch(url);
+interface Fetched {
+  status: number;
+  body: string;
 }
 
-/** A cell as shown on the page: trimmed, or "-/-" when empty. */
+/** One request, abandoned if it takes longer than TIMEOUT_MS, so a hung connection fails the build instead of stalling it. */
+async function request(url: string): Promise<Fetched> {
+  const controller = new AbortController();
+  const timer = setTimeout(
+    () =>
+      controller.abort(
+        new Error(`Sheets request timed out after ${TIMEOUT_MS / 1000}s`)
+      ),
+    TIMEOUT_MS
+  );
+  try {
+    const response = await fetch(url, { signal: controller.signal });
+    return { status: response.status, body: await response.text() };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * Fetch, trying once more if Google has a brief outage: a network error, a
+ * timeout or a 5xx status. A client error (bad key, missing sheet) won't fix
+ * itself, so it isn't retried; neither is a second failure, which fails the build.
+ */
+async function fetchWithRetry(url: string): Promise<Fetched> {
+  try {
+    const fetched = await request(url);
+    if (fetched.status < 500) return fetched;
+  } catch {
+    // A network error or a timeout: retry below.
+  }
+  await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
+  return request(url);
+}
+
 export function display(value: string | undefined): string {
   const trimmed = value?.trim() ?? '';
   return trimmed === '' ? '-/-' : trimmed;
