@@ -49,6 +49,17 @@ describe('Header', () => {
     expect(link('/')).not.toContain('target=');
   });
 
+  // On an essay, "writing" is the section the reader is in, not the page
+  // itself: underlined all the same, but announced as "current", not "current page".
+  it('marks the section, not the page, when given a section', async () => {
+    const html = await container.renderToString(Header, {
+      props: { section: 'writing' },
+    });
+    const writing = anchors(html).find((a) => a.includes('href="/writing/"'));
+    expect(writing).toContain('aria-current="true"');
+    expect(html).not.toContain('aria-current="page"');
+  });
+
   it('marks nothing when there is no current page', async () => {
     const html = await container.renderToString(Header);
     expect(html).not.toContain('aria-current');
