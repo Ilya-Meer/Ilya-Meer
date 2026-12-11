@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseCoffee, parseCoffeeRow } from '../src/lib/coffee';
+import { coffeeHeading, parseCoffee, parseCoffeeRow } from '../src/lib/coffee';
 import { coffeeDate, display } from '../src/lib/sheets';
 
 const elParaiso = [
@@ -99,5 +99,37 @@ describe('parseCoffee', () => {
       row('c', 'Sep 10, 2023'),
     ]);
     expect(entries.map((e) => e.name)).toEqual(['b', 'c', 'a']);
+  });
+});
+
+describe('coffeeHeading', () => {
+  const entry = (name: string, roaster: string, origin: string) => ({
+    ...parseCoffeeRow(elParaiso),
+    name,
+    roaster,
+    origin,
+  });
+
+  it('is the name when the coffee has one', () => {
+    expect(
+      coffeeHeading(entry('Opera', 'Moving Coffee', 'Sidama, Ethiopia'))
+    ).toBe('Opera');
+  });
+
+  it('falls back to roaster · origin for an unnamed coffee', () => {
+    expect(coffeeHeading(entry('-/-', 'SEY', 'Keramo, Sidama, Ethiopia'))).toBe(
+      'SEY · Keramo, Sidama, Ethiopia'
+    );
+  });
+
+  it('leaves out whichever of roaster and origin is missing', () => {
+    expect(coffeeHeading(entry('-/-', '-/-', 'Huila, Colombia'))).toBe(
+      'Huila, Colombia'
+    );
+    expect(coffeeHeading(entry('-/-', 'SEY', '-/-'))).toBe('SEY');
+  });
+
+  it('is -/- when there is nothing to go on, as for an unnamed tea', () => {
+    expect(coffeeHeading(entry('-/-', '-/-', '-/-'))).toBe('-/-');
   });
 });

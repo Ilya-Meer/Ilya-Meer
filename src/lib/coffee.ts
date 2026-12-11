@@ -66,3 +66,13 @@ export function parseCoffee(rows: string[][]): CoffeeEntry[] {
   const entries = rows.filter((row) => !isBlank(row)).map(parseCoffeeRow);
   return newestFirst(entries, (entry) => entry.date);
 }
+
+/**
+ * The entry's heading: its name or, for the many coffees sold unnamed, "roaster · origin",
+ * the way roasters label a coffee by where it's from. Missing parts are left out.
+ */
+export function coffeeHeading(entry: CoffeeEntry): string {
+  if (entry.name !== '-/-') return entry.name;
+  const parts = [entry.roaster, entry.origin].filter((part) => part !== '-/-');
+  return parts.length ? parts.join(' · ') : '-/-';
+}

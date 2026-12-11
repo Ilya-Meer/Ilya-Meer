@@ -1,5 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { parseCoffeeRow } from '../src/lib/coffee';
+import CoffeeEntry from '../src/components/CoffeeEntry.astro';
 import Footer from '../src/components/Footer.astro';
 import Header from '../src/components/Header.astro';
 
@@ -85,5 +87,49 @@ describe('Footer', () => {
       'rel="noopener"'
     );
     expect(link('/rss.xml')).not.toContain('target=');
+  });
+});
+
+describe('CoffeeEntry', () => {
+  const row = [
+    '',
+    'SEY',
+    'Producer: Susan Meneses\nOrigin: San Adolfo, Huila, Colombia',
+    '1730',
+    'Pink Bourbon',
+    'Washed',
+    'Hibiscus / Blueberry',
+    'Brewed by W.',
+    'SEY',
+    'Nov 14, 2026',
+  ];
+  const render = () =>
+    container.renderToString(CoffeeEntry, {
+      props: { entry: parseCoffeeRow(row) },
+    });
+  const labels = (html: string) =>
+    [...html.matchAll(/<dt[^>]*>([^<]*)<\/dt>/g)].map((m) => m[1]);
+
+  // Like a tea entry: the date, then the name as a heading, so each entry starts visibly.
+  it('opens with the date, then the name, or roaster · origin, as a heading', async () => {
+    const html = await render();
+    expect(html).toMatch(
+      /<p[^>]*class="[^"]*date[^"]*"[^>]*>2026-11-14<\/p>\s*<h2[^>]*>SEY · San Adolfo, Huila, Colombia<\/h2>/
+    );
+  });
+
+  it('labels fields in lowercase without colons, as on the tea page', async () => {
+    expect(labels(await render())).toEqual([
+      'producer',
+      'farm',
+      'origin',
+      'varietal',
+      'process',
+      'roaster',
+      'tasting notes',
+      'elevation',
+      'purchase location',
+      'notes',
+    ]);
   });
 });

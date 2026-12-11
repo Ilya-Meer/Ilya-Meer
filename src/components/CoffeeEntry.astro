@@ -1,39 +1,47 @@
 ---
-import type { CoffeeEntry } from '../lib/coffee';
+import { coffeeHeading, type CoffeeEntry } from '../lib/coffee';
 import Fields from './Fields.astro';
 
 interface Props {
   entry: CoffeeEntry;
 }
 
-// Labels are exactly as on the previous version of the coffee page, colons and all.
+// Laid out like a tea entry: the date, the name as a heading, then the fields.
 const { entry } = Astro.props;
 ---
 <article>
+  <p class="mono date">{entry.date}</p>
+  <h2>{coffeeHeading(entry)}</h2>
   <Fields
     items={[
-      { label: 'Producer', value: entry.producer },
-      { label: 'Farm', value: entry.farm },
-      { label: 'Origin', value: entry.origin },
-      { label: 'Varietal:', value: entry.varietal },
-      { label: 'Process:', value: entry.process },
-      { label: 'Roaster:', value: entry.roaster },
-      { label: 'Tasting Notes:', value: entry.tastingNotes },
-      { label: 'Elevation:', value: entry.elevation },
+      { label: 'producer', value: entry.producer },
+      { label: 'farm', value: entry.farm },
+      { label: 'origin', value: entry.origin },
+      { label: 'varietal', value: entry.varietal },
+      { label: 'process', value: entry.process },
+      { label: 'roaster', value: entry.roaster },
+      { label: 'tasting notes', value: entry.tastingNotes },
+      { label: 'elevation', value: entry.elevation },
+      { label: 'purchase location', value: entry.purchaseLocation },
     ]}
   />
   <hr />
-  <Fields
-    items={[
-      { label: 'Name:', value: entry.name },
-      { label: 'Purchase Location:', value: entry.purchaseLocation },
-      { label: 'Date first consumed:', value: entry.date },
-      { label: 'Notes:', value: entry.notes, wide: true },
-    ]}
-  />
+  <Fields items={[{ label: 'notes', value: entry.notes, wide: true }]} />
 </article>
 
 <style>
+  .date {
+    margin: 0 0 8px;
+    color: var(--mute);
+  }
+
+  h2 {
+    margin: 0 0 22px;
+    font-size: var(--text-lead);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
   /* A gap, not a line: in the log, a line means the next entry starts. */
   hr {
     margin: 14px 0;
