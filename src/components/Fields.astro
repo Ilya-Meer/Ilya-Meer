@@ -2,7 +2,7 @@
 export interface Field {
   label: string;
   value: string;
-  /** Span the whole row, e.g. free-text notes. */
+  /** Span the whole row, e.g. free-text notes. Blank lines in the value start new paragraphs. */
   wide?: boolean;
 }
 
@@ -18,7 +18,11 @@ const { items, row = false } = Astro.props;
   {items.map((item) => (
     <div class:list={{ wide: item.wide }}>
       <dt class="mono">{item.label}</dt>
-      <dd>{item.value}</dd>
+      <dd>
+        {item.wide
+          ? item.value.split(/\n\s*\n/).map((paragraph) => <p>{paragraph}</p>)
+          : item.value}
+      </dd>
     </div>
   ))}
 </dl>
@@ -57,6 +61,16 @@ const { items, row = false } = Astro.props;
     line-height: 1.7;
     color: var(--soft);
     overflow-wrap: break-word;
+  }
+
+  /* Single line breaks from the sheet show too. */
+  .wide p {
+    margin: 0;
+    white-space: pre-line;
+  }
+
+  .wide p + p {
+    margin-top: 0.8em;
   }
 
   @media (max-width: 600px) {

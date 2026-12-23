@@ -2,6 +2,7 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { parseCoffeeRow } from '../src/lib/coffee';
 import CoffeeEntry from '../src/components/CoffeeEntry.astro';
+import Fields from '../src/components/Fields.astro';
 import Footer from '../src/components/Footer.astro';
 import Header from '../src/components/Header.astro';
 
@@ -87,6 +88,27 @@ describe('Footer', () => {
       'rel="noopener"'
     );
     expect(link('/rss.xml')).not.toContain('target=');
+  });
+});
+
+describe('Fields', () => {
+  const paragraphs = (html: string) =>
+    [...html.matchAll(/<p\b[^>]*>([^<]*)<\/p>/g)].map((m) => m[1]);
+
+  // A blank line in a sheet cell may hold stray spaces, or be several lines.
+  it('splits a wide field into paragraphs at blank lines, keeping single line breaks', async () => {
+    const html = await container.renderToString(Fields, {
+      props: {
+        items: [
+          {
+            label: 'notes',
+            value: 'One.\n\nTwo,\nstill two.\n \n\nThree.',
+            wide: true,
+          },
+        ],
+      },
+    });
+    expect(paragraphs(html)).toEqual(['One.', 'Two,\nstill two.', 'Three.']);
   });
 });
 
